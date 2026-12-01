@@ -1,4 +1,6 @@
 import 'package:ae2_application/calendar_page.dart';
+import 'package:ae2_application/components/study_card.dart';
+import 'package:ae2_application/study_goals/studygoals_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -37,41 +39,34 @@ class Home extends StatefulWidget{
     return Scaffold(
       appBar:AppBar(title: Text("Study Buddy"),),
       body: Center(
-        child: ListView.builder(
-          itemCount: _areas.length,
-          itemBuilder: (context, index){
-            final select = _areas[index];
-            return ExpansionTile(
-              title: Text(_areas[index]),
-              children: [
-                Container(
-                  alignment:  Alignment.center,
-                  child: Column(
-                    children: [
-                      RichText(
-                  text: TextSpan(
-                    style: DefaultTextStyle.of(context).style,
-                  )
-                  ),
-                    TextButton(
-                      onPressed: () {
-                         Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarPage()
-                         ),
-                         );
-                      },
-                         child: Text("Find out more"),)
-                    ],
-                  ),
-                )
-              ],
-              );
+        child: Column(
+          children: [
+            ElevatedButton(
+            child: Text("Calendar"),
+            onPressed: () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarPage()),);
           },
-              
-
+            ),
+            ElevatedButton(
+            child: Text("Study Chats"),
+            onPressed: () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarPage()),);
+            },
+            ),
+            ElevatedButton(
+            child: Text("Study Goals"),
+            onPressed: () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarPage()),);
+            },
+            style: ElevatedButton.styleFrom(fixedSize: Size.fromWidth(300)),
+            
+            ),
+          ],
+         
           ),
-
-      ) ,
-    );
+                      
+                              ),
+      );
   }
   }
 
