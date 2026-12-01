@@ -41,27 +41,50 @@ class Home extends StatefulWidget{
       body: Center(
         child: Column(
           children: [
+
+            SizedBox(
+              width: 20,
+              height: 50,
+            ),
             ElevatedButton(
             child: Text("Calendar"),
             onPressed: () {
             Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarPage()),);
           },
+          style: ElevatedButton.styleFrom(
+             fixedSize: Size(300, 80),
+             backgroundColor: Color.fromARGB(246, 208, 224, 255)
             ),
+            ),
+            SizedBox(
+              width: 20,
+              height: 20,
+            ),
+
             ElevatedButton(
             child: Text("Study Chats"),
             onPressed: () {
             Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarPage()),);
             },
+            style: ElevatedButton.styleFrom(
+             fixedSize: Size(300, 80),
+             backgroundColor: Color.fromARGB(246, 208, 224, 255))
             ),
+            SizedBox(
+              width: 20,
+              height: 20,
+            ),
+
             ElevatedButton(
             child: Text("Study Goals"),
             onPressed: () {
             Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarPage()),);
             },
-            style: ElevatedButton.styleFrom(fixedSize: Size.fromWidth(300)),
-            
+            style: ElevatedButton.styleFrom(fixedSize: Size(300, 80), backgroundColor: Color.fromARGB(246, 208, 224, 255)),
             ),
-          ],
+          
+            ]
+
          
           ),
                       
