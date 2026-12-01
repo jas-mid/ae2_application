@@ -22,4 +22,10 @@ git clone https://github.com/jas-mid/ae2_application
 
 ### Used Directly Within the Code
 
+- Littauer, R. (2025). Standard readme (Version 1.2.2) [Software]. [https://doi.org/10.5281/zenodo.11164868](https://doi.org/10.5281/zenodo.11164868)
+
+- Denisov, A. (2024). Table calendar [Software]. Retrieved from https://pub.dev/packages/table_calendar
+
+- Google Firebase. (n.d.). Password authentication. Firebase documentation. Retrieved from https://firebase.google.com/docs/auth/flutter/password-auth
+
 ### Other Sources
