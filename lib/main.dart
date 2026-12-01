@@ -1,4 +1,6 @@
+import 'package:ae2_application/calendar_page.dart';
 import 'package:flutter/material.dart';
+import 'package:table_calendar/table_calendar.dart';
 
 void main() {
   runApp(const MyApp());
@@ -40,8 +42,31 @@ class Home extends StatefulWidget{
           itemBuilder: (context, index){
             final select = _areas[index];
             return ExpansionTile(
-              title: Text(_areas[index]));
+              title: Text(_areas[index]),
+              children: [
+                Container(
+                  alignment:  Alignment.center,
+                  child: Column(
+                    children: [
+                      RichText(
+                  text: TextSpan(
+                    style: DefaultTextStyle.of(context).style,
+                  )
+                  ),
+                    TextButton(
+                      onPressed: () {
+                         Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarPage()
+                         ),
+                         );
+                      },
+                         child: Text("Find out more"),)
+                    ],
+                  ),
+                )
+              ],
+              );
           },
+              
 
           ),
 
