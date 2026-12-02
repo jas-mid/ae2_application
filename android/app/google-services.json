@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "567296802426",
+    "project_id": "fose-ae2",
+    "storage_bucket": "fose-ae2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:567296802426:android:068efc69e626345ae585c3",
+        "android_client_info": {
+          "package_name": "com.example.ae2_application"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCAQyIM1Hrf_fMTTADj4kjYV-frFRHdcRc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
