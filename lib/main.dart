@@ -13,7 +13,13 @@ void main() async {
   //Initialising firebase before the app starts. async to ensure the app waits for firebase.
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  runApp(const MyApp());
+  //Providing the study goals data to the whole app.
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => StudygoalsProvider(),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -38,8 +44,16 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   @override
+  void initState() {
+    Provider.of<StudygoalsProvider>(
+      context,
+      listen: false,
+    ).loadStudyGoals(context);
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final studygoalsData = Provider.of<StudygoalsProvider>(context);
     return Scaffold(
       appBar: AppBar(title: Text("Study Buddy")),
       body: Center(
@@ -66,11 +80,7 @@ class _HomeState extends State<Home> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => StudygoalsOverview(
-                      studygoals: studygoalsData.StdygoalsList,
-                    ),
-                  ),
+                  MaterialPageRoute(builder: (context) => CalendarPage()),
                 );
               },
               style: ElevatedButton.styleFrom(
@@ -81,17 +91,17 @@ class _HomeState extends State<Home> {
             SizedBox(width: 20, height: 20),
 
             ElevatedButton(
+              child: Text("Study Goals"),
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => CalendarPage()),
+                  MaterialPageRoute(builder: (context) => StudygoalsOverview()),
                 );
               },
               style: ElevatedButton.styleFrom(
                 fixedSize: Size(300, 80),
                 backgroundColor: Color.fromARGB(246, 208, 224, 255),
               ),
-              child: Text("Study Goals"),
             ),
           ],
         ),
