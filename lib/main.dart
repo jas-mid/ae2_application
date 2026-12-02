@@ -6,7 +6,6 @@ import 'package:ae2_application/study_goals/studygoals_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
-import 'package:ae2_application/study_goals/studygoals_selection.dart';
 
 void main() {
   runApp(const MyApp());
