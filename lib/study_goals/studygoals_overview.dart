@@ -5,19 +5,21 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class StudygoalsOverview extends StatelessWidget{
-  StudygoalsOverview ({super.key,});
+  StudygoalsOverview ({super.key});
 
-  final List<String> studygoals = <String>['','',''];
   @override
   Widget build(BuildContext context) {
+    final studygoalsData = Provider.of<StudygoalsProvider>(context);
     return Scaffold(
       appBar: AppBar(title: Text("Study Goals Overview")),
       body: Center(
         child: ListView.builder(
-          itemCount: studygoals.length,
+          itemCount: studygoalsData.StdygoalsList.length,
           itemBuilder: (context, index) {
+            final studygoals = studygoalsData.StdygoalsList[index];
             return ListTile(
-              title: Text(studygoals[index]),
+              title: Text(studygoals.title),
+              subtitle: Text(studygoals.description),
 
             );
           },

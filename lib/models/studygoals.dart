@@ -2,7 +2,7 @@ import 'dart:convert';
 
 class Studygoals {
   final String title;
-  final DateTime date;
+  final String date;
   final String description;
 
   Studygoals({
@@ -11,12 +11,11 @@ class Studygoals {
   required this.description
 });
 
-factory Studygoals.fromJson(Map <String, DateTime> json){
+factory Studygoals.fromJson(Map <String, dynamic> json){
   return Studygoals(
-    title: json['Title'] as String, 
-    date: json['Date'] as DateTime, 
+    title: json['Title'] as String,
+    date: json['Date'] as String,
     description: json['Description'] as String);
 }
 }
-
 

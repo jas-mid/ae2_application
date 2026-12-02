@@ -10,7 +10,7 @@ class StudygoalsProvider extends ChangeNotifier{
 
   Future<void> loadStudyGoals (BuildContext context) async{
     try{
-      final jsonstring = await DefaultAssetBundle.of(context).loadString('assets/studygoalsoverview.json');
+      final jsonstring = await DefaultAssetBundle.of(context).loadString('assets/studyoverview.json');
 
       final studygoals = StudygoalsParse.parse(jsonstring);
 

@@ -8,7 +8,8 @@ import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(ChangeNotifierProvider(create: (context)=> StudygoalsProvider(),
+  child:  MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -34,10 +35,16 @@ class Home extends StatefulWidget{
 
  class _HomeState extends State<Home>{
 
-  
+  @override
+  void initState(){
+    Provider.of<StudygoalsProvider>(context,listen: false).loadStudyGoals(context);
+    super.initState();
+
+  }
 
     @override
   Widget build(BuildContext context) {
+      final studygoalsData = Provider.of<StudygoalsProvider>(context);
     return Scaffold(
       appBar:AppBar(title: Text("Study Buddy"),),
       body: Center(
@@ -81,7 +88,7 @@ class Home extends StatefulWidget{
             ElevatedButton(
             child: Text("Study Goals"),
             onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => StudygoalsOverview()));
+            Navigator.push(context, MaterialPageRoute(builder: (context) => StudygoalsOverview()),);
             },
             style: ElevatedButton.styleFrom(fixedSize: Size(300, 80), backgroundColor: Color.fromARGB(246, 208, 224, 255)),
             ),
