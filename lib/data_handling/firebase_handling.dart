@@ -1,0 +1,1 @@
+//The main processes commmunicating with firebase are handled here.
