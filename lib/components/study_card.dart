@@ -28,9 +28,7 @@ class StudygoalsSelection extends StatelessWidget{
                   ),
                   TextButton(
                     onPressed: (){
-                      Navigator.push(context, MaterialPageRoute(builder: (context)=> StudygoalsOverview(studygoals: studygoals),
-                      ),
-                      );
+            
                     }, 
                     child: Text("Give more details"))
               ],

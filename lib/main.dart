@@ -1,8 +1,12 @@
 import 'package:ae2_application/calendar_page.dart';
 import 'package:ae2_application/components/study_card.dart';
+import 'package:ae2_application/models/studygoals.dart';
+import 'package:ae2_application/providers/studygoalsProvider.dart';
 import 'package:ae2_application/study_goals/studygoals_overview.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:ae2_application/study_goals/studygoals_selection.dart';
 
 void main() {
   runApp(const MyApp());
@@ -31,11 +35,11 @@ class Home extends StatefulWidget{
 
  class _HomeState extends State<Home>{
 
-  final List<String> _areas = <String>['Study Chats', 'Study Goals', 'Calendar'];
   
 
     @override
   Widget build(BuildContext context) {
+      final studygoalsData = Provider.of<StudygoalsProvider>(context);
     return Scaffold(
       appBar:AppBar(title: Text("Study Buddy"),),
       body: Center(
@@ -64,7 +68,8 @@ class Home extends StatefulWidget{
             ElevatedButton(
             child: Text("Study Chats"),
             onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarPage()),);
+            Navigator.push(context, MaterialPageRoute(builder: (context) => StudygoalsOverview(studygoals: studygoalsData.StdygoalsList)),
+            );
             },
             style: ElevatedButton.styleFrom(
              fixedSize: Size(300, 80),
