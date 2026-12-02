@@ -6,8 +6,13 @@ import 'package:ae2_application/study_goals/studygoals_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:ae2_application/data_handling/firebase_options.dart';
 
-void main() {
+void main() async {
+  //Initialising firebase before the app starts. async to ensure the app waits for firebase.
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -23,77 +28,74 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-class Home extends StatefulWidget{
+
+class Home extends StatefulWidget {
   const Home({super.key});
 
   @override
-  State <Home> createState() => _HomeState();  
+  State<Home> createState() => _HomeState();
+}
 
-  }
- 
-
- class _HomeState extends State<Home>{
-
-  
-
-    @override
+class _HomeState extends State<Home> {
+  @override
   Widget build(BuildContext context) {
-      final studygoalsData = Provider.of<StudygoalsProvider>(context);
+    final studygoalsData = Provider.of<StudygoalsProvider>(context);
     return Scaffold(
-      appBar:AppBar(title: Text("Study Buddy"),),
+      appBar: AppBar(title: Text("Study Buddy")),
       body: Center(
         child: Column(
           children: [
-
-            SizedBox(
-              width: 20,
-              height: 50,
-            ),
+            SizedBox(width: 20, height: 50),
             ElevatedButton(
-            child: Text("Calendar"),
-            onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarPage()),);
-          },
-          style: ElevatedButton.styleFrom(
-             fixedSize: Size(300, 80),
-             backgroundColor: Color.fromARGB(246, 208, 224, 255)
+              child: Text("Calendar"),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => CalendarPage()),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                fixedSize: Size(300, 80),
+                backgroundColor: Color.fromARGB(246, 208, 224, 255),
+              ),
             ),
-            ),
-            SizedBox(
-              width: 20,
-              height: 20,
-            ),
+            SizedBox(width: 20, height: 20),
 
             ElevatedButton(
-            child: Text("Study Chats"),
-            onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => StudygoalsOverview(studygoals: studygoalsData.StdygoalsList)),
-            );
-            },
-            style: ElevatedButton.styleFrom(
-             fixedSize: Size(300, 80),
-             backgroundColor: Color.fromARGB(246, 208, 224, 255))
+              child: Text("Study Chats"),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => StudygoalsOverview(
+                      studygoals: studygoalsData.StdygoalsList,
+                    ),
+                  ),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                fixedSize: Size(300, 80),
+                backgroundColor: Color.fromARGB(246, 208, 224, 255),
+              ),
             ),
-            SizedBox(
-              width: 20,
-              height: 20,
-            ),
+            SizedBox(width: 20, height: 20),
 
             ElevatedButton(
-            child: Text("Study Goals"),
-            onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarPage()),);
-            },
-            style: ElevatedButton.styleFrom(fixedSize: Size(300, 80), backgroundColor: Color.fromARGB(246, 208, 224, 255)),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => CalendarPage()),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                fixedSize: Size(300, 80),
+                backgroundColor: Color.fromARGB(246, 208, 224, 255),
+              ),
+              child: Text("Study Goals"),
             ),
-          
-            ]
-
-         
-          ),
-                      
-                              ),
-      );
+          ],
+        ),
+      ),
+    );
   }
-  }
-
+}
