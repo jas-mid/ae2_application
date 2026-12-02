@@ -38,7 +38,6 @@ class Home extends StatefulWidget{
 
     @override
   Widget build(BuildContext context) {
-      final studygoalsData = Provider.of<StudygoalsProvider>(context);
     return Scaffold(
       appBar:AppBar(title: Text("Study Buddy"),),
       body: Center(
@@ -67,7 +66,7 @@ class Home extends StatefulWidget{
             ElevatedButton(
             child: Text("Study Chats"),
             onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => StudygoalsOverview(studygoals: studygoalsData.StdygoalsList)),
+            Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarPage()),
             );
             },
             style: ElevatedButton.styleFrom(
@@ -82,7 +81,7 @@ class Home extends StatefulWidget{
             ElevatedButton(
             child: Text("Study Goals"),
             onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarPage()),);
+            Navigator.push(context, MaterialPageRoute(builder: (context) => StudygoalsOverview()));
             },
             style: ElevatedButton.styleFrom(fixedSize: Size(300, 80), backgroundColor: Color.fromARGB(246, 208, 224, 255)),
             ),
