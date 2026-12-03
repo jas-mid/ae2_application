@@ -24,8 +24,9 @@ class StudyChatsState extends State<StudyChats>{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(title: Text("Study Chats"),),
       body: Chat(
-        theme: ChatTheme.light(),
+        theme: ChatTheme(colors: ChatColors.light(), typography: ChatTypography.standard(), shape: BorderRadiusGeometry.circular(10)),
         currentUserId: 'currentUserId', 
         resolveUser: (UserID id) async {
           return User(id: id, name: "first user");
