@@ -1,0 +1,48 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_chat_ui/flutter_chat_ui.dart';
+import 'package:flutter_chat_core/flutter_chat_core.dart';
+import 'dart:math';
+
+
+
+class StudyChats extends StatefulWidget {
+  const StudyChats({super.key});
+
+  @override
+  StudyChatsState createState() => StudyChatsState();
+}
+
+class StudyChatsState extends State<StudyChats>{
+  final controller = InMemoryChatController();
+
+  @override
+  void dispose(){
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Chat(
+        theme: ChatTheme.light(),
+        currentUserId: 'currentUserId', 
+        resolveUser: (UserID id) async {
+          return User(id: id, name: "first user");
+        }, 
+        chatController: controller,
+        onMessageSend: (text) {
+          controller.insertMessage(
+            TextMessage(
+              id: '${Random().nextInt(1000) + 1}', 
+              authorId: 'currentUserId', 
+              createdAt: DateTime.now().toUtc(),
+              text: text
+              ),
+          );
+        },
+        ),
+    );
+  }
+
+}

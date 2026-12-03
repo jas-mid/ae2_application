@@ -17,6 +17,7 @@ class _CalendarPage extends State<CalendarPage>{
 
 DateTime _currentdatedisplayed = DateTime.now();
 DateTime? _pickeddate; 
+CalendarFormat calendarFormat = CalendarFormat.month;
 
  @override
   Widget build(BuildContext context) {
@@ -35,6 +36,15 @@ DateTime? _pickeddate;
             _pickeddate=selectedDay;
             _currentdatedisplayed = focusedDay;
           });
+        },
+        calendarFormat: calendarFormat,
+        onFormatChanged: (format){
+          setState(() {
+            calendarFormat = format;
+          });
+        },
+        onPageChanged: (focusedDay) {
+          _currentdatedisplayed = focusedDay;
         },
         ),
       );

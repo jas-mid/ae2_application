@@ -38,6 +38,7 @@ dependencies:
   table_calendar: ^3.3.0
   firebase_core: ^5.2.0
   firebase_auth: ^7.1.0
+  flutter_chat_ui: ^2.12.0
 
 dev_dependencies:
   flutter_test:

@@ -11,6 +11,7 @@ class StudygoalsOverview extends StatelessWidget{
   Widget build(BuildContext context) {
     final studygoalsData = Provider.of<StudygoalsProvider>(context);
     return Scaffold(
+      
       appBar: AppBar(title: Text("Study Goals Overview")),
       body: Center(
         child: ListView.builder(
@@ -19,16 +20,18 @@ class StudygoalsOverview extends StatelessWidget{
             final studygoals = studygoalsData.StdygoalsList[index];
             return ListTile(
               title: Text(studygoals.title),
-              subtitle: Text(studygoals.description),
+              
+            
 
             );
+            
           },
           
         )
             
           
       ),
-        
+      
       );
 
   }
