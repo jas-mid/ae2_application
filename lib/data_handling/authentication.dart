@@ -1,36 +1,58 @@
 //Where authentication of email and password is handled.
 
-//import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 //sign up function
-//try {
-  //final credential = await FirebaseAuth.instance.createUserWithEmailAndPassword(
-    //email: emailAddress,
-   // password: password,
-//  );
-//} on FirebaseAuthException catch (e) {
-  //if (e.code == 'weak-password') {
-    //print('The password provided is too weak.');
-  //} else if (e.code == 'email-already-in-use') {
-  //  print('The account already exists for that email.');
-  //}
-//} catch (e) {
- // print(e);
-//}
+Future<void> signUp(String emailAddress, String password) async {
+  if (emailAddress.trim().isEmpty || password.isEmpty) {
+    print('Email and password cannot be empty.');
+    return;
+  }
+  try {
+    await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      email: emailAddress.trim(),
+      password: password,
+    );
+  } on FirebaseAuthException catch (e) {
+    if (e.code == 'weak-password') {
+      print('The password provided is too weak.');
+    } else if (e.code == 'email-already-in-use') {
+      print('The account already exists for that email.');
+    } else if (e.code == 'invalid-email') {
+      print('The email address is not valid.');
+    } else {
+      print(e.message ?? e.code);
+    }
+  } catch (e) {
+    print(e);
+  }
+}
 
 //sign in function
-//try {
-  //final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
-    //email: emailAddress,
-    //password: password
-  //);
-//} on FirebaseAuthException catch (e) {
-  //if (e.code == 'user-not-found') {
-    //print('No user found for that email.');
-  //} else if (e.code == 'wrong-password') {
-    //print('Wrong password provided for that user.');
- // }
-//}
+Future<void> signIn(String emailAddress, String password) async {
+  if (emailAddress.trim().isEmpty || password.isEmpty) {
+    print('Email and password cannot be empty.');
+    return;
+  }
+  try {
+    await FirebaseAuth.instance.signInWithEmailAndPassword(
+      email: emailAddress.trim(),
+      password: password,
+    );
+  } on FirebaseAuthException catch (e) {
+    if (e.code == 'invalid-credential') {
+      print('Incorrect email or password.');
+    } else if (e.code == 'invalid-email') {
+      print('The email address is not valid.');
+    } else {
+      print(e.message ?? e.code);
+    }
+  } catch (e) {
+    print(e);
+  }
+}
 
 //signing out function
-//await FirebaseAuth.instance.signOut();
+Future<void> signOut() async {
+  await FirebaseAuth.instance.signOut();
+}

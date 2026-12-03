@@ -28,4 +28,6 @@ git clone https://github.com/jas-mid/ae2_application
 
 - Google Firebase. (n.d.). Password authentication. Firebase documentation. Retrieved from https://firebase.google.com/docs/auth/flutter/password-auth
 
+- Google Firebase. (n.d.). *signInWithEmailAndPassword method* (firebase_auth Version 7.1.0) [API documentation]. pub.dev. Retrieved December 3, 2026, from [https://pub.dev/documentation/firebase_auth/latest/firebase_auth/FirebaseAuth/signInWithEmailAndPassword.html](https://pub.dev/documentation/firebase_auth/latest/firebase_auth/FirebaseAuth/signInWithEmailAndPassword.html)
+
 ### Other Sources
