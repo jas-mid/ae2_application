@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ae2_application/data_handling/authentication.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -8,12 +9,9 @@ class LoginPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Login Page')),
       body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            // Navigate to the home page when the button is pressed
-            Navigator.pushReplacementNamed(context, '/home');
-          },
-          child: const Text('Login'),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [],
         ),
       ),
     );

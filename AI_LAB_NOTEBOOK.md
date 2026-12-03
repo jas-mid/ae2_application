@@ -2,8 +2,6 @@
 
 ## History and logs of all AI usage throughout the project
 
-### Template
-
 | Field | Description |
 | --- | --- |
 | Task | 1.1 - User Stories |
@@ -14,15 +12,23 @@
 
 | Field | Description |
 | --- | --- |
-| Task | 2.1 coding - troubleshooting |
-| AI Tool Used | Claude Code (Claude.ai), |
+| Task | 2.1 Coding - Troubleshooting |
+| AI Tool Used | Claude Code (Claude.ai) |
 | Prompt (generic) | I am trying to implement [feature] to [impact of feature] using [specifics of the feature] and upon the application loading [or other execution condition] I am presented with [pasted error message]. I have already tried [details of fix attempts and their outcomes]. Could you read my code for what may be causing this issue WITHOUT changing any code and, using (linked) official documentation where possible, point me to what the potential cause(s) are, and walking me through the processes of how the cause leads to this outcome? |
 | Examples of Usage | Firebase authentication troubleshooting why no error codes were returned from attempting to catch incorrect username or password errors. Populating the study goals page with information stored within the local json file. |
 | Evaluation | Claude Code made correct assessments of issues and correctly returned correct documentation alongside links to the area of documentation that could be read to address the problem. On some occasions, there were errors that Claude Code did not initially find and correct however they were mostly errors regarding the visual elements of the application. An example of this would be json file data not populating the study goals page correctly, with a longer repeated troubleshooting process required to actually find the cause of the error. |
 
 | Field | Description |
 | --- | --- |
-| Task | 2.1 coding - troubleshooting |
+| Task | 2.1 Coding - Code line completion |
+| AI Tool Used | Github Copilot Autocomplete (VS Code native) |
+| Triggering condition | "keep writing code yourself, with help completing code, comments, or tests and making related edits." - [Inline suggestions from GitHub Copilot in VS Code](https://code.visualstudio.com/docs/editing/ai-powered-suggestions) |
+| Examples of Usage/raw output | Autocompletion of repetitive task such as adding the .trim() function to every instance of email processing to ensure that no emails have spaces in. This was an initially missed validation check that needed implementing after code completion so it was a repetitive, patterned process that Copilot detected and provided the suggestion to autocomplete for all instances. |
+| Evaluation | The inline suggestions were frequently incorrect, as they detected patterns falsely and suggested code that is not correct when applied to every situation. An example of this would be the suggestions to use the .trim() function on all instances of passwords in authentication after I added it to detection of there being no input to the password function. If the function was used outside of this purpose (as suggested) passwords with spaces in would have them removed every time, changing the user input before sending to firebase. |
+
+| Field | Description |
+| --- | --- |
+| Task | 2.1 coding - Code line completion |
 | AI Tool Used | Claude Code (Claude.ai), |
 | Prompt | |
 | Examples of Usage/raw output | |

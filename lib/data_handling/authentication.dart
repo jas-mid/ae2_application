@@ -1,18 +1,22 @@
-//Where authentication of email and password is handled.
+//where authentication of email and password is handled.
 
 import 'package:firebase_auth/firebase_auth.dart';
 
 //sign up function
 Future<void> signUp(String emailAddress, String password) async {
-  if (emailAddress.trim().isEmpty || password.isEmpty) {
+  //ensuring that the email and password are not empty before passing to firebase auth.
+  if (emailAddress.trim().isEmpty || password.trim().isEmpty) {
     print('Email and password cannot be empty.');
     return;
   }
   try {
+    //sending the details to firebase to create the user account.
     await FirebaseAuth.instance.createUserWithEmailAndPassword(
       email: emailAddress.trim(),
+      //password not trimmed to allow spaces.
       password: password,
     );
+    //catching the errors firebase returns
   } on FirebaseAuthException catch (e) {
     if (e.code == 'weak-password') {
       print('The password provided is too weak.');
@@ -28,23 +32,28 @@ Future<void> signUp(String emailAddress, String password) async {
   }
 }
 
-//sign in function
+//sign in function.
 Future<void> signIn(String emailAddress, String password) async {
-  if (emailAddress.trim().isEmpty || password.isEmpty) {
+  //ensuring that the email and password are not empty before passing to firebase auth.
+  if (emailAddress.trim().isEmpty || password.trim().isEmpty) {
     print('Email and password cannot be empty.');
     return;
   }
   try {
+    //sending the details to firebase to sign in the user.
     await FirebaseAuth.instance.signInWithEmailAndPassword(
       email: emailAddress.trim(),
+      //password not trimmed to allow spaces.
       password: password,
     );
+    //catching the errors firebase returns.
   } on FirebaseAuthException catch (e) {
     if (e.code == 'invalid-credential') {
       print('Incorrect email or password.');
     } else if (e.code == 'invalid-email') {
       print('The email address is not valid.');
     } else {
+      //returning any other errors that may occur to the user.
       print(e.message ?? e.code);
     }
   } catch (e) {
