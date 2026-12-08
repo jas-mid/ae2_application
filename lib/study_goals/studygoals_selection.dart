@@ -39,15 +39,18 @@ class StudygoalsState extends State<StudygoalsSelection>
           SizedBox(width: 30, height: 40),
           Slider(
             value: double.parse(percentage), 
+            min: 0.0,
+            max: 100.0,
             onChanged: ((value) {
               setState((){
-              percentage = value.toString();
+              percentage = value.toDouble().toString();
               localStorage.setItem("Study goals ${index} percentage", percentage);
-            }
+            },
             );
   }
   )
-          )
+          ),
+          Text(percentage)
         ],
 
       )

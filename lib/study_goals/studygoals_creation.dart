@@ -42,22 +42,22 @@ StudygoalsCreation({super.key});
                 },
               ),
               SizedBox(width:20 ,height:30),
-              Text("By when would you like to finish this?"),
+              Text("By when would you like to finish this? (DD/MM/YY)"),
               TextField(
                 decoration: const InputDecoration(
                   border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.datetime,
                 onChanged: (value) {
-                  description= value;
+                  date= value.toString();
                 },
               ),
               SizedBox(width:20 ,height:30),
               ElevatedButton(
                 onPressed: (){
-                  int index = localStorage.length;
-                  localStorage.setItem("Study goal ${index} title", title);
-                  localStorage.setItem("Study goal${index} description", description);
+                  int index = (localStorage.length/4).toInt();
+                  localStorage.setItem("Study goals ${index} title", title);
+                  localStorage.setItem("Study goals ${index} description", description);
                   localStorage.setItem("Study goals ${index} date", date);
                   localStorage.setItem("Study goals ${index} percentage", "0");
                   Navigator.push(context,  MaterialPageRoute(builder: (context) => StudygoalsOverview()));

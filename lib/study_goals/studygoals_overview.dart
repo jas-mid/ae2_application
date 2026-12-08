@@ -7,17 +7,16 @@ import 'package:localstorage/localstorage.dart';
 import 'package:provider/provider.dart';
 
 class StudygoalsOverview extends StatelessWidget{
-  StudygoalsOverview ({super.key});
-    
+  StudygoalsOverview ({super.key});   
 
   @override
   Widget build(BuildContext context) {
     final studygoalsData = Provider.of<StudygoalsProvider>(context);
-    for (var i in studygoalsData.StdygoalsList){
-      localStorage.setItem("Study goal ${i} title", i.title);
-      localStorage.setItem("Study goal${i} description", i.description);
-      localStorage.setItem("Study goals ${i} date", i.date);
-      localStorage.setItem("Study goals ${i} percentage", i.percentage);
+    for (var i= 0; i< studygoalsData.StdygoalsList.length; i++){
+      localStorage.setItem("Study goals ${i} title", studygoalsData.StdygoalsList[i].title);
+      localStorage.setItem("Study goals${i} description",  studygoalsData.StdygoalsList[i].description);
+      localStorage.setItem("Study goals ${i} date",  studygoalsData.StdygoalsList[i].date);
+      localStorage.setItem("Study goals ${i} percentage", studygoalsData.StdygoalsList[i].percentage);
 
 
     }
@@ -28,12 +27,12 @@ class StudygoalsOverview extends StatelessWidget{
       body: Column(
         children: [Expanded(
         child: ListView.builder(
-          itemCount:localStorage.length,
+          itemCount: (localStorage.length/4).toInt(),
           itemBuilder: (context, index) {
-            String? studygoaltitle = localStorage.getItem("Study goal ${index} title");
-            String? studygoaldescription = localStorage.getItem("Study goal ${index} description");
-            String? studygoaldate = localStorage.getItem("Study goal ${index} date");
-            String? studygoalspercentage = localStorage.getItem("Study goal ${index} percentage");
+            String? studygoaltitle = localStorage.getItem("Study goals ${index} title");
+            String? studygoaldescription = localStorage.getItem("Study goals ${index} description");
+            String? studygoaldate = localStorage.getItem("Study goals ${index} date");
+            String? studygoalspercentage = localStorage.getItem("Study goals ${index} percentage");
             return ListTile(
               title: Text(studygoaltitle!),
               subtitle: TextButton(onPressed: (){

@@ -21,12 +21,12 @@ void main() async {
   //Providing the study goals data to the whole app.
   WidgetsFlutterBinding.ensureInitialized();
   await initLocalStorage();
-
   notifier = ValueNotifier(int.parse(localStorage.getItem('counter') ?? '0'));
   notifier.addListener(() {
     localStorage.setItem('counter', notifier.value.toString());
   },
   );
+
   runApp(
     ChangeNotifierProvider(
       create: (context) => StudygoalsProvider(),
