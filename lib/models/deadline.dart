@@ -1,0 +1,31 @@
+//Deadlines that will populate within the calendar.
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+class Deadline {
+  final String deadlineID;
+  final String deadlineName;
+  final String deadlineDescription;
+  //Due date in datetime format.
+  final DateTime dueDate;
+  final List<String> courseIDs;
+
+  Deadline({
+    required this.deadlineID,
+    required this.deadlineName,
+    required this.deadlineDescription,
+    required this.dueDate,
+    required this.courseIDs,
+  });
+
+  //Factory for converting deadline data from firestore into app deadline data.
+  factory Deadline.fromFirestore(String deadlineID, Map<String, dynamic> data) {
+    return Deadline(
+      deadlineID: deadlineID,
+      deadlineName: data['name'] as String? ?? '',
+      deadlineDescription: data['description'] as String? ?? '',
+      dueDate: (data['dueDate'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      courseIDs: List<String>.from(data['courseIDs'] ?? const []),
+    );
+  }
+}
