@@ -1,42 +1,57 @@
 import 'package:ae2_application/models/studygoals.dart';
 import 'package:ae2_application/study_goals/studygoals_overview.dart';
 import 'package:flutter/material.dart';
+import 'package:localstorage/localstorage.dart';
 
 
-class StudygoalsSelection extends StatelessWidget{
+class StudygoalsSelection extends StatefulWidget{
+StudygoalsSelection({super.key, required this.description, required this.percentage, required this.index, required this.date, required this.studytitle});
+  final String description;
+  String percentage;
+  final String date;
+  final int index;
+  final String studytitle;
 
-  const StudygoalsSelection({super.key, required this.studygoals});
+@override
+  State<StudygoalsSelection> createState() => StudygoalsState(description: description,percentage: percentage,date: date, index: index, studytitle: studytitle);
+  
+}
 
-  final Studygoals studygoals;
-
+class StudygoalsState extends State<StudygoalsSelection>
+{
+  StudygoalsState({required this.description, required this.percentage, required this.index, required this.date, required this.studytitle});
+  final String description;
+  String percentage;
+  final String date;
+  final int index;
+  final String studytitle;
   @override
   Widget build(BuildContext context) {
-    return Card(
-     child:  ExpansionTile(
-        title: Text(studygoals.title),
-        subtitle: Text(studygoals.description),
+  
+    return Scaffold(
+      appBar: AppBar(title: Text(studytitle)),
+      body: Column(
         children: [
-          Container(
-            alignment: Alignment.center,
-            padding: EdgeInsets.only(left: 75),
-            child: Column(
-              children: [
-                RichText(
-                  text: TextSpan(
-                    style: DefaultTextStyle.of(context).style,
-                  )
-                  ),
-                  TextButton(
-                    onPressed: (){
-                      
-                    
-                    }, 
-                    child: Text("Give more details"))
-              ],
-            ),
+          SizedBox(width: 30, height: 40),
+          Text(description),
+          SizedBox(width: 30, height: 40),
+          Text(date),
+          SizedBox(width: 30, height: 40),
+          Slider(
+            value: double.parse(percentage), 
+            onChanged: ((value) {
+              setState((){
+              percentage = value.toString();
+              localStorage.setItem("Study goals ${index} percentage", percentage);
+            }
+            );
+  }
+  )
           )
         ],
-        )
-    );
-  }
+
+      )
+      );
+  
+}
 }

@@ -1,5 +1,4 @@
 import 'package:ae2_application/calendar_page.dart';
-import 'package:ae2_application/components/study_card.dart';
 import 'package:ae2_application/models/studygoals.dart';
 import 'package:ae2_application/providers/studygoalsProvider.dart';
 import 'package:ae2_application/study_chats/study_groupchats.dart';
@@ -10,12 +9,22 @@ import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:ae2_application/data_handling/firebase_options.dart';
+import 'package:localstorage/localstorage.dart';
 
+late final ValueNotifier<int> notifier;
 void main() async {
   //Initialising firebase before the app starts. async to ensure the app waits for firebase.
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   //Providing the study goals data to the whole app.
+  WidgetsFlutterBinding.ensureInitialized();
+  await initLocalStorage();
+
+  notifier = ValueNotifier(int.parse(localStorage.getItem('counter') ?? '0'));
+  notifier.addListener(() {
+    localStorage.setItem('counter', notifier.value.toString());
+  },
+  );
   runApp(
     ChangeNotifierProvider(
       create: (context) => StudygoalsProvider(),
@@ -30,7 +39,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Studdy Buddy',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.teal.shade900)),
       home: const Home(),
     );
