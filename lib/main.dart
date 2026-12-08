@@ -10,6 +10,8 @@ import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:ae2_application/data_handling/firebase_options.dart';
+import 'package:ae2_application/login_page.dart';
+import 'package:ae2_application/data_handling/authentication.dart';
 
 void main() async {
   //Initialising firebase before the app starts. async to ensure the app waits for firebase.
@@ -30,9 +32,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Study Buddy App',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.teal.shade900)),
-      home: const Home(),
+      home: const LoginPage(),
     );
   }
 }
@@ -57,7 +60,23 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Study Buddy")),
+      appBar: AppBar(
+        title: Text("Study Buddy"),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.logout),
+            tooltip: 'Log Out',
+            onPressed: () async {
+              await signOut();
+              if (!context.mounted) return;
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => const LoginPage()),
+              );
+            },
+          ),
+        ],
+      ),
       body: Center(
         child: Column(
           children: [
@@ -90,7 +109,7 @@ class _HomeState extends State<Home> {
                 backgroundColor: Color.fromARGB(246, 208, 224, 255),
               ),
             ),
-            
+
             SizedBox(width: 20, height: 20),
 
             ElevatedButton(
