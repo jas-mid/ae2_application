@@ -3,6 +3,7 @@ import 'package:ae2_application/components/study_card.dart';
 import 'package:ae2_application/models/studygoals.dart';
 import 'package:ae2_application/providers/studygoalsProvider.dart';
 import 'package:ae2_application/study_chats/study_groupchats.dart';
+import 'package:ae2_application/study_chats/studychat_selection.dart';
 import 'package:ae2_application/study_goals/studygoals_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -81,7 +82,7 @@ class _HomeState extends State<Home> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => StudyChats()),
+                  MaterialPageRoute(builder: (context) => StudychatSelection()),
                 );
               },
               style: ElevatedButton.styleFrom(
@@ -89,6 +90,7 @@ class _HomeState extends State<Home> {
                 backgroundColor: Color.fromARGB(246, 208, 224, 255),
               ),
             ),
+            
             SizedBox(width: 20, height: 20),
 
             ElevatedButton(
