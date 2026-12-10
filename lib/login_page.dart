@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:ae2_application/main.dart';
 import 'package:ae2_application/data_handling/authentication.dart';
 
 class LoginPage extends StatefulWidget {
@@ -92,11 +91,6 @@ class _LoginPageState extends State<LoginPage> {
                       _passwordController.text,
                     );
                   }
-                  if (!context.mounted) return;
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(builder: (context) => Home()),
-                  );
                 } catch (e) {
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context)
