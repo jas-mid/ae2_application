@@ -1,35 +1,30 @@
 import 'package:ae2_application/calendar_page.dart';
-import 'package:ae2_application/models/studygoals.dart';
+import 'package:ae2_application/data_handling/messaging_data.dart';
 import 'package:ae2_application/providers/studygoalsProvider.dart';
-import 'package:ae2_application/study_chats/study_groupchats.dart';
+import 'package:ae2_application/providers/user_provider.dart';
 import 'package:ae2_application/study_chats/studychat_selection.dart';
 import 'package:ae2_application/study_goals/studygoals_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:table_calendar/table_calendar.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:ae2_application/data_handling/firebase_options.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:ae2_application/login_page.dart';
 import 'package:ae2_application/data_handling/authentication.dart';
 
-late final ValueNotifier<int> notifier;
 void main() async {
   //Initialising firebase before the app starts. async to ensure the app waits for firebase.
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  //Providing the study goals data to the whole app.
-  WidgetsFlutterBinding.ensureInitialized();
+  //Setting up local storage.
   await initLocalStorage();
-  notifier = ValueNotifier(int.parse(localStorage.getItem('counter') ?? '0'));
-  notifier.addListener(() {
-    localStorage.setItem('counter', notifier.value.toString());
-  },
-  );
 
   runApp(
-    ChangeNotifierProvider(
-      create: (context) => StudyGoalsProvider(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => UserProvider()),
+        ChangeNotifierProvider(create: (context) => StudyGoalsProvider()),
+      ],
       child: const MyApp(),
     ),
   );
@@ -44,7 +39,17 @@ class MyApp extends StatelessWidget {
       title: 'Study Buddy App',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.teal.shade900)),
-      home: const LoginPage(),
+      //Changing the home page depending on login state.
+      home: Consumer<UserProvider>(
+        builder: (context, userProvider, child) {
+          if (userProvider.isLoading) {
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          }
+          return userProvider.isLoggedIn ? const Home() : const LoginPage();
+        },
+      ),
     );
   }
 }
@@ -68,6 +73,7 @@ class _HomeState extends State<Home> {
 
   @override
   Widget build(BuildContext context) {
+    final userProvider = context.watch<UserProvider>();
     return Scaffold(
       appBar: AppBar(
         title: Text("Study Buddy"),
@@ -76,12 +82,13 @@ class _HomeState extends State<Home> {
             icon: Icon(Icons.logout),
             tooltip: 'Log Out',
             onPressed: () async {
+              //Remove the device from notifications.
+              try {
+                await removeDeviceFromUser();
+              } catch (e) {
+                debugPrint("Couldn't remove notifications: $e");
+              }
               await signOut();
-              if (!context.mounted) return;
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const LoginPage()),
-              );
             },
           ),
         ],
@@ -91,7 +98,6 @@ class _HomeState extends State<Home> {
           children: [
             SizedBox(width: 20, height: 50),
             ElevatedButton(
-              child: Text("Calendar"),
               onPressed: () {
                 Navigator.push(
                   context,
@@ -102,11 +108,11 @@ class _HomeState extends State<Home> {
                 fixedSize: Size(300, 80),
                 backgroundColor: Color.fromARGB(246, 208, 224, 255),
               ),
+              child: Text("Calendar"),
             ),
             SizedBox(width: 20, height: 20),
 
             ElevatedButton(
-              child: Text("Study Chats"),
               onPressed: () {
                 Navigator.push(
                   context,
@@ -117,23 +123,38 @@ class _HomeState extends State<Home> {
                 fixedSize: Size(300, 80),
                 backgroundColor: Color.fromARGB(246, 208, 224, 255),
               ),
+              child: Text("Study Chats"),
             ),
-
             SizedBox(width: 20, height: 20),
-
-            ElevatedButton(
-              child: Text("Study Goals"),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => StudyGoalsOverview()),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                fixedSize: Size(300, 80),
-                backgroundColor: Color.fromARGB(246, 208, 224, 255),
+            if (!userProvider.isAdmin) ...[
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => StudyGoalsOverview(),
+                    ),
+                  );
+                },
+                style: ElevatedButton.styleFrom(
+                  fixedSize: Size(300, 80),
+                  backgroundColor: Color.fromARGB(246, 208, 224, 255),
+                ),
+                child: Text("Study Goals"),
               ),
-            ),
+            ]
+            //Admin-only deadline management page
+            else if (userProvider.isAdmin) ...[
+              SizedBox(width: 20, height: 20),
+              ElevatedButton(
+                onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  fixedSize: Size(300, 80),
+                  backgroundColor: Color.fromARGB(246, 208, 224, 255),
+                ),
+                child: Text("Manage Deadlines"),
+              ),
+            ],
           ],
         ),
       ),
