@@ -1,11 +1,10 @@
 //The roles that are used app-wide.
-import 'package:cloud_firestore/cloud_firestore.dart';
 
 //Roles listed here.
 enum UserRole { student, admin }
 
 //Converting stored text into the role value.
-UserRole? roleFromString(String? roleString) => UserRole.values.firstWhere(
+UserRole roleFromString(String? roleString) => UserRole.values.firstWhere(
   (r) => r.name == roleString,
   //If not known, default to student role.
   orElse: () => UserRole.student,
@@ -33,7 +32,7 @@ class AppUser {
     return AppUser(
       userid: userid,
       email: data['email'] as String? ?? '',
-      role: roleFromString(data['role']) ?? UserRole.student,
+      role: roleFromString(data['role']),
       courseIDs: List<String>.from(data['courseIDs'] ?? const []),
     );
   }

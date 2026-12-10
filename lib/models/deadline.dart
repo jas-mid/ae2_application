@@ -3,7 +3,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Deadline {
-  final String deadlineID;
+  //ID optional as firestore assigns one regardless
+  final String? deadlineID;
   final String deadlineName;
   final String deadlineDescription;
   //Due date in datetime format.
@@ -11,7 +12,7 @@ class Deadline {
   final List<String> courseIDs;
 
   Deadline({
-    required this.deadlineID,
+    this.deadlineID,
     required this.deadlineName,
     required this.deadlineDescription,
     required this.dueDate,
@@ -28,4 +29,12 @@ class Deadline {
       courseIDs: List<String>.from(data['courseIDs'] ?? const []),
     );
   }
+
+  //Converting in-app deadlines to firestore format.
+  Map<String, dynamic> toMap() => {
+    'name': deadlineName,
+    'description': deadlineDescription,
+    'dueDate': Timestamp.fromDate(dueDate),
+    'courseIDs': courseIDs,
+  };
 }
