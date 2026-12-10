@@ -68,8 +68,9 @@ class StudyGoalsOverviewState extends State<StudyGoalsOverview>{
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 //adds a space between the delete button and the read more button
                 children: [
-                  TextButton(onPressed: (){
-                Navigator.push(context, MaterialPageRoute(builder: (context) => StudyGoalsSelection(description: studygoaldescription!, percentage: studygoalspercentage!, index: index, date: studygoaldate!, studytitle: studygoaltitle!)));
+                  TextButton(onPressed: () async{
+                await Navigator.push(context, MaterialPageRoute(builder: (context) => StudyGoalsSelection(description: studygoaldescription!, percentage: studygoalspercentage!, index: index, date: studygoaldate!, studytitle: studygoaltitle!)));
+                setState(() {});
                 //navigates users to the more in depth view of each study goal if they click read more
               }, child: Text("Read More"),),  
               IconButton(
@@ -109,8 +110,9 @@ class StudyGoalsOverviewState extends State<StudyGoalsOverview>{
         ),
         ElevatedButton(
           //creates a button where students can create a study goal
-          onPressed: (){
-            Navigator.push(context,  MaterialPageRoute(builder: (context) => StudygoalsCreation()));
+          onPressed: () async {
+            await Navigator.push(context,  MaterialPageRoute(builder: (context) => StudygoalsCreation()));
+            setState(() {});
             //pushes students to the study goals creation page when button is pressed
           },
           style: ElevatedButton.styleFrom( backgroundColor: Color.fromARGB(246, 208, 224, 255),),
