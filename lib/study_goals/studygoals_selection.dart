@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:localstorage/localstorage.dart';
 
 
-class StudygoalsSelection extends StatefulWidget{
-StudygoalsSelection({super.key, required this.description, required this.percentage, required this.index, required this.date, required this.studytitle});
+class StudyGoalsSelection extends StatefulWidget{
+StudyGoalsSelection({super.key, required this.description, required this.percentage, required this.index, required this.date, required this.studytitle});
   final String description;
   String percentage;
   final String date;
@@ -13,11 +13,11 @@ StudygoalsSelection({super.key, required this.description, required this.percent
   final String studytitle;
 
 @override
-  State<StudygoalsSelection> createState() => StudygoalsState(description: description,percentage: percentage,date: date, index: index, studytitle: studytitle);
+  State<StudyGoalsSelection> createState() => StudygoalsState(description: description,percentage: percentage,date: date, index: index, studytitle: studytitle);
   
 }
 
-class StudygoalsState extends State<StudygoalsSelection>
+class StudygoalsState extends State<StudyGoalsSelection>
 {
   StudygoalsState({required this.description, required this.percentage, required this.index, required this.date, required this.studytitle});
   final String description;
@@ -32,9 +32,13 @@ class StudygoalsState extends State<StudygoalsSelection>
       appBar: AppBar(title: Text(studytitle)),
       body: Column(
         children: [
+          Container(
+            alignment: Alignment.center,
+            height: 40,
+            child: Text(description),
+            color: Color.fromARGB(246, 208, 224, 255),),
           SizedBox(width: 30, height: 40),
-          Text(description),
-          SizedBox(width: 30, height: 40),
+          Text("Due Date:"),
           Text(date),
           SizedBox(width: 30, height: 40),
           Slider(

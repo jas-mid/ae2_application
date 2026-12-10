@@ -43,7 +43,7 @@ class StudyGoalsOverview extends StatelessWidget{
                 children: [
               Text( studygoaltitle!),   
               TextButton(onPressed: (){
-                Navigator.push(context, MaterialPageRoute(builder: (context) => StudygoalsSelection(description: studygoaldescription!, percentage: studygoalspercentage!, index: index, date: studygoaldate!, studytitle: studygoaltitle)));
+                Navigator.push(context, MaterialPageRoute(builder: (context) => StudyGoalsSelection(description: studygoaldescription!, percentage: studygoalspercentage!, index: index, date: studygoaldate!, studytitle: studygoaltitle)));
               }, child: Text("Read More"),),
                 ]
               ),color:Color.fromARGB(246, 208, 224, 255),
