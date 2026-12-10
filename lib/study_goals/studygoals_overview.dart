@@ -6,12 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:provider/provider.dart';
 
-class StudygoalsOverview extends StatelessWidget{
-  StudygoalsOverview ({super.key});   
+class StudyGoalsOverview extends StatelessWidget{
+  StudyGoalsOverview ({super.key});   
 
   @override
   Widget build(BuildContext context) {
-    final studygoalsData = Provider.of<StudygoalsProvider>(context);
+    final studygoalsData = Provider.of<StudyGoalsProvider>(context);
     for (var i= 0; i< studygoalsData.StdygoalsList.length; i++){
       localStorage.setItem("Study goals ${i} title", studygoalsData.StdygoalsList[i].title);
       localStorage.setItem("Study goals${i} description",  studygoalsData.StdygoalsList[i].description);

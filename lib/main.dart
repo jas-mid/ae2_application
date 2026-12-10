@@ -29,7 +29,7 @@ void main() async {
 
   runApp(
     ChangeNotifierProvider(
-      create: (context) => StudygoalsProvider(),
+      create: (context) => StudyGoalsProvider(),
       child: const MyApp(),
     ),
   );
@@ -59,7 +59,7 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   @override
   void initState() {
-    Provider.of<StudygoalsProvider>(
+    Provider.of<StudyGoalsProvider>(
       context,
       listen: false,
     ).loadStudyGoals(context);
@@ -126,7 +126,7 @@ class _HomeState extends State<Home> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => StudygoalsOverview()),
+                  MaterialPageRoute(builder: (context) => StudyGoalsOverview()),
                 );
               },
               style: ElevatedButton.styleFrom(

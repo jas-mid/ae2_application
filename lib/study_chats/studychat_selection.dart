@@ -17,7 +17,29 @@ class StudychatSelection extends StatelessWidget{
                   MaterialPageRoute(builder: (context) => StudyChats()),
                   );
       }, 
-        label: Text("Chat 1"),
+        label: Text("Chat 2"),
+        icon:Icon(Icons.chat_bubble),
+        style: TextButton.styleFrom(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadiusGeometry.circular(20)
+          ),
+          backgroundColor: Color.fromARGB(246, 208, 224, 255),
+          textStyle: TextStyle(
+            color: Color.fromARGB(246, 0, 0, 0)
+          ),
+          
+        ),
+        
+        
+        ),
+        FilledButton.icon(
+        onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => StudyChats()),
+                  );
+      }, 
+        label: Text("Chat 3"),
         icon:Icon(Icons.chat_bubble),
         style: TextButton.styleFrom(
           shape: RoundedRectangleBorder(

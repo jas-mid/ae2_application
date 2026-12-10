@@ -1,20 +1,20 @@
 import 'dart:convert';
 
-class Studygoals {
+class StudyGoals {
   final String title;
   final String date;
   final String description;
   final String percentage;
 
-  Studygoals({
+  StudyGoals({
   required this.title,
   required this.date,
   required this.description,
   required this.percentage
 });
 
-factory Studygoals.fromJson(Map <String, dynamic> json){
-  return Studygoals(
+factory StudyGoals.fromJson(Map <String, dynamic> json){
+  return StudyGoals(
     title: json['Title'] as String,
     date: json['Date'] as String,
     description: json['Description'] as String,
