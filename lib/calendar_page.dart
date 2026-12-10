@@ -5,6 +5,7 @@ import 'package:infinite_calendar_view/infinite_calendar_view.dart';
 import 'package:ae2_application/data_handling/deadlines_data.dart';
 import 'package:ae2_application/models/deadline.dart';
 import 'package:ae2_application/providers/user_provider.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:provider/provider.dart';
 
 final EventsController controller = EventsController();
@@ -23,12 +24,14 @@ class _CalendarPageState extends State<CalendarPage> {
   StreamSubscription<List<Deadline>>? _deadlinesSub;
   //makes a feed of all the subscriptions
 
+
   @override
   void initState() {
     super.initState();
     //Selection of what deadlines appear for each user.
     final user = context.read<UserProvider>().user!;
     _deadlinesSub = streamDeadlines(user).listen(_showDeadlines);
+    _showStudyGoals();
   }
 
   //Populating the app calendar with deadlines from firebase.
@@ -56,6 +59,21 @@ class _CalendarPageState extends State<CalendarPage> {
           ),
       ]);
     });
+  }
+
+  void _showStudyGoals(){
+    controller.updateCalendarData((calendarData){
+    calendarData.addEvents([
+      for(var i=0; i< localStorage.length/4; i++)
+        Event(
+          isFullDay: true,
+          startTime: DateTime.parse(localStorage.getItem('Study goals $i date')!),
+          title: localStorage.getItem("Study goals $i title"),
+          description: localStorage.getItem("Study goals $i description"),
+          )
+    ]);
+    }
+    );
   }
 
   @override

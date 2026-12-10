@@ -82,25 +82,17 @@ StudygoalsCreation({super.key});
                   localStorage.setItem("Study goals ${index} percentage", "0");
                   Navigator.pushReplacement(context,  MaterialPageRoute(builder: (context) => CalendarPage()));
                   //pushes them to the Calendar page
-                  final event = Event(
-                    //creates a full day event with all the information the student has put in for their study goal
-                    isFullDay: true,
-                    startTime: DateTime.parse(localStorage.getItem("Study goals ${index} date")!),
-                    title: localStorage.getItem("Study goals ${index} title")!
-                    );
-                    controller.updateCalendarData((CalendarData){
-                      //updates the controller so that their study goal appears on their calendar
-                      CalendarData.addEvents([event]);
-                      });  
                   }
                   else{
                     showDialog(
+                      //adds dialog to the widget to show that a user has not put in a correct date
                       context: context,
                       builder: (context) => AlertDialog(
                       title: Text("Unusable Date"),
                       content: Text("Date is not in the correct format.Try inputting it again in the format Year-Month-Day"),
                       actions: <Widget>[
                         ElevatedButton(
+                          //creates a button so that the user can close the alert
                           onPressed: (){
                             Navigator.pop(context);
                           }, 

@@ -69,6 +69,7 @@ class _LoginPageState extends State<LoginPage> {
                 //Checkbox to show the password input text.
                 Checkbox(
                   value: _showPassword,
+                  semanticLabel:"Show Password, not checked" ,
                   onChanged: (newValue) {
                     setState(() => _showPassword = newValue ?? false);
                   },
