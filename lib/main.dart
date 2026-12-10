@@ -23,7 +23,6 @@ void main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => UserProvider()),
-        ChangeNotifierProvider(create: (context) => StudyGoalsProvider()),
       ],
       child: const MyApp(),
     ),
@@ -64,10 +63,6 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   @override
   void initState() {
-    Provider.of<StudyGoalsProvider>(
-      context,
-      listen: false,
-    ).loadStudyGoals(context);
     super.initState();
   }
 
@@ -76,8 +71,12 @@ class _HomeState extends State<Home> {
     final userProvider = context.watch<UserProvider>();
     return Scaffold(
       appBar: AppBar(
-        title: Text("Study Buddy"),
+        title: Text("Study Buddy"),centerTitle: true,
         actions: [
+          ClipRRect(
+            borderRadius: BorderRadiusGeometry.circular(20),
+            child:Image(image: AssetImage('assets/Studdy.png'),alignment: AlignmentGeometry.topLeft,) ,
+          ),
           IconButton(
             icon: Icon(Icons.logout),
             tooltip: 'Log Out',
