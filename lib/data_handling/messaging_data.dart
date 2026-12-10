@@ -23,13 +23,13 @@ Future<void> setUpMessaging() async {
     });
   });
   await messaging.register();
+}
 
-  //Removing the device from the profile if the user is logged out.
-  Future<void> removeDeviceFromUser() async {
-    //Handling calls on a profile without an assigned device.
-    if (_deviceID == null) return;
-    await db.collection('users').doc(currentUserId).update({
-      'deviceIDs': FieldValue.arrayRemove([_deviceID]),
-    });
-  }
+//Removing the device from the profile if the user is logged out.
+Future<void> removeDeviceFromUser() async {
+  //Handling calls on a profile without an assigned device.
+  if (_deviceID == null) return;
+  await db.collection('users').doc(currentUserId).update({
+    'deviceIDs': FieldValue.arrayRemove([_deviceID]),
+  });
 }

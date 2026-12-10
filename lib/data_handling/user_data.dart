@@ -31,3 +31,7 @@ Stream<AppUser?> streamUser(String userID) {
         : null,
   );
 }
+
+//Saving the courses that a user is enrolled in.
+Future<void> setCourses(List<String> courseIDs) =>
+    userDoc(currentUserId).update({'courseIDs': courseIDs});
