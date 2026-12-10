@@ -1,4 +1,3 @@
-import 'package:ae2_application/models/studygoals.dart';
 import 'package:ae2_application/providers/studygoalsProvider.dart';
 import 'package:ae2_application/study_goals/studygoals_creation.dart';
 import 'package:ae2_application/study_goals/studygoals_selection.dart';
@@ -6,20 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:provider/provider.dart';
 
-class StudyGoalsOverview extends StatelessWidget{
-  StudyGoalsOverview ({super.key});   
+class StudyGoalsOverview extends StatefulWidget{
+  const StudyGoalsOverview ({super.key});   
+  @override
+  State<StudyGoalsOverview> createState() => StudyGoalsOverviewState();
 
+}
+
+
+class StudyGoalsOverviewState extends State<StudyGoalsOverview>{
   @override
   Widget build(BuildContext context) {
-    final studygoalsData = Provider.of<StudyGoalsProvider>(context);
-    for (var i= 0; i< studygoalsData.StdygoalsList.length; i++){
-      localStorage.setItem("Study goals ${i} title", studygoalsData.StdygoalsList[i].title);
-      localStorage.setItem("Study goals${i} description",  studygoalsData.StdygoalsList[i].description);
-      localStorage.setItem("Study goals ${i} date",  studygoalsData.StdygoalsList[i].date);
-      localStorage.setItem("Study goals ${i} percentage", studygoalsData.StdygoalsList[i].percentage);
-
-
-    }
     return Scaffold(
       appBar: AppBar(
         title: Text("Study Goals Overview"),
@@ -34,23 +30,47 @@ class StudyGoalsOverview extends StatelessWidget{
             SliverList.separated(
           itemCount: (localStorage.length/4).toInt(),
           itemBuilder: (context, index) {
-            String? studygoaltitle = localStorage.getItem("Study goals ${index} title");
-            String? studygoaldescription = localStorage.getItem("Study goals ${index} description");
+            String? studygoaltitle = localStorage.getItem("Study goals $index title");
+            String? studygoaldescription = localStorage.getItem("Study goals $index description");
             String? studygoaldate = localStorage.getItem("Study goals $index date");
-            String? studygoalspercentage = localStorage.getItem("Study goals ${index} percentage");
-            return Container(
+            String? studygoalspercentage = localStorage.getItem("Study goals $index percentage");
+            return Column(
+              children: [Container(
+              color:Color.fromARGB(246, 208, 224, 255),
               child: Column(
                 children: [
-              Text( studygoaltitle!),   
-              TextButton(onPressed: (){
-                Navigator.push(context, MaterialPageRoute(builder: (context) => StudyGoalsSelection(description: studygoaldescription!, percentage: studygoalspercentage!, index: index, date: studygoaldate!, studytitle: studygoaltitle)));
-              }, child: Text("Read More"),),
+                  RichText(text: TextSpan(
+                    text: studygoaltitle,
+                    style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black)
+                  ),
+                  selectionColor: Colors.black),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextButton(onPressed: (){
+                Navigator.push(context, MaterialPageRoute(builder: (context) => StudyGoalsSelection(description: studygoaldescription!, percentage: studygoalspercentage!, index: index, date: studygoaldate!, studytitle: studygoaltitle!)));
+              }, child: Text("Read More"),),  
+              IconButton(
+              onPressed: (){
+                localStorage.removeItem("Study goals $index title");
+                localStorage.removeItem("Study goals $index description");
+                localStorage.removeItem("Study goals $index date");
+                localStorage.removeItem("Study goals $index percentage");
+                setState((){});
+              }, 
+              icon: Icon(Icons.delete),
+              )
                 ]
-              ),color:Color.fromARGB(246, 208, 224, 255),
+              )
+                ]
+              ),
+            ),
+              
+              ]
             );
           }, separatorBuilder: (BuildContext context, int index) {
               return const SizedBox(
-                height: 5.0,
+                height: 20.0,
                 width: double.infinity,
                 child: ColoredBox(color: Color.from(alpha: 10, red: 10, green: 10, blue: 10)),
               );
@@ -75,4 +95,5 @@ class StudyGoalsOverview extends StatelessWidget{
       
 
   }
+
 }

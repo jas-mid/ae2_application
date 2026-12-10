@@ -1,5 +1,3 @@
-import 'package:ae2_application/models/studygoals.dart';
-import 'package:ae2_application/study_goals/studygoals_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:localstorage/localstorage.dart';
 
