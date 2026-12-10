@@ -1,6 +1,9 @@
 import 'package:ae2_application/study_goals/studygoals_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:ae2_application/calendar_page.dart';
+import 'package:infinite_calendar_view/infinite_calendar_view.dart';
+
 
 
 class StudygoalsCreation extends StatelessWidget{
@@ -42,7 +45,7 @@ StudygoalsCreation({super.key});
                 },
               ),
               SizedBox(width:20 ,height:30),
-              Text("By when would you like to finish this? (DD/MM/YY)"),
+              Text("By when would you like to finish this? (Year-Month-Day)"),
               TextField(
                 decoration: const InputDecoration(
                   border: OutlineInputBorder(),
@@ -60,8 +63,15 @@ StudygoalsCreation({super.key});
                   localStorage.setItem("Study goals ${index} description", description);
                   localStorage.setItem("Study goals ${index} date", date);
                   localStorage.setItem("Study goals ${index} percentage", "0");
-                  Navigator.push(context,  MaterialPageRoute(builder: (context) => StudygoalsOverview()));
-                  
+                  Navigator.push(context,  MaterialPageRoute(builder: (context) => CalendarPage()));
+                  final event = Event(
+                    isFullDay: true,
+                    startTime: DateTime.parse(localStorage.getItem("Study goals ${index} date")!),
+                    title: localStorage.getItem("Study goals ${index} title")!
+                    );
+                    controller.updateCalendarData((CalendarData){
+                      CalendarData.addEvents([event]);
+                      });           
                 }, 
                 child: Text("Submit"),
                 style: ElevatedButton.styleFrom(

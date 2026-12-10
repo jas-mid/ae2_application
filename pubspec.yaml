@@ -44,6 +44,7 @@ dependencies:
   firebase_messaging: ^17.1.0
   cloud_firestore: ^7.2.0
   localstorage: ^6.0.0
+  infinite_calendar_view: ^2.15.0
 
 
 dev_dependencies:

@@ -26,22 +26,31 @@ class StudygoalsOverview extends StatelessWidget{
         ),
       body: Column(
         children: [Expanded(
-        child: ListView.builder(
+        child: ListView.separated(
+          padding: const EdgeInsets.all(2),
           itemCount: (localStorage.length/4).toInt(),
           itemBuilder: (context, index) {
             String? studygoaltitle = localStorage.getItem("Study goals ${index} title");
             String? studygoaldescription = localStorage.getItem("Study goals ${index} description");
-            String? studygoaldate = localStorage.getItem("Study goals ${index} date");
+            String? studygoaldate = localStorage.getItem("Study goals $index date");
             String? studygoalspercentage = localStorage.getItem("Study goals ${index} percentage");
-            return ListTile(
-              title: Text(studygoaltitle!),
-              subtitle: TextButton(onPressed: (){
+            return Container(
+              child: Column(
+                children: [
+              Text( studygoaltitle!),   
+              TextButton(onPressed: (){
                 Navigator.push(context, MaterialPageRoute(builder: (context) => StudygoalsSelection(description: studygoaldescription!, percentage: studygoalspercentage!, index: index, date: studygoaldate!, studytitle: studygoaltitle)));
-              }, child: Text("Read More")),
-              
+              }, child: Text("Read More"),),
+                ]
+              ),color:Color.fromARGB(246, 208, 224, 255),
             );
-            
-          },
+          }, separatorBuilder: (BuildContext context, int index) {
+              return const SizedBox(
+                height: 5.0,
+                width: double.infinity,
+                child: ColoredBox(color: Color.from(alpha: 10, red: 10, green: 10, blue: 10)),
+              );
+            },
           
         )
         ),
