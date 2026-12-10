@@ -9,6 +9,7 @@ StudyGoalsSelection({super.key, required this.description, required this.percent
   final String date;
   final int index;
   final String studytitle;
+  //creates all the variables that are required for showing a specifc study goal
 
 @override
   State<StudyGoalsSelection> createState() => StudygoalsState(description: description,percentage: percentage,date: date, index: index, studytitle: studytitle);
