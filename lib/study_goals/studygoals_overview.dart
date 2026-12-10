@@ -18,10 +18,13 @@ class StudyGoalsOverviewState extends State<StudyGoalsOverview>{
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Study Goals Overview"),
+        title: RichText(
+          text: TextSpan(text: "Study Goals Overview", style: TextStyle(fontSize: 20,color: Colors.teal.shade900, fontWeight: FontWeight.bold), ),),
         ),
       body: Column(
-        children: [Expanded(
+        children: [
+        SizedBox(width: 30,height: 30,) ,
+        Expanded(
         child: ScrollConfiguration(
         behavior: ScrollConfiguration.of(context).copyWith(overscroll: false),
         child: CustomScrollView(
@@ -36,14 +39,19 @@ class StudyGoalsOverviewState extends State<StudyGoalsOverview>{
             String? studygoalspercentage = localStorage.getItem("Study goals $index percentage");
             return Column(
               children: [Container(
-              color:Color.fromARGB(246, 208, 224, 255),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(20)),
+                  color:Color.fromARGB(246, 208, 224, 255),
+                  border: Border.all(width: 1)
+                ),
               child: Column(
                 children: [
+                  SizedBox(width: 20,height: 20),
                   RichText(text: TextSpan(
                     text: studygoaltitle,
-                    style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black)
+                    style: TextStyle(color: Colors.black, fontSize: 15)
                   ),
-                  selectionColor: Colors.black),
+                  ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

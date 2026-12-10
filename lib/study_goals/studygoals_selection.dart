@@ -30,13 +30,22 @@ class StudygoalsState extends State<StudyGoalsSelection>
       appBar: AppBar(title: Text(studytitle)),
       body: Column(
         children: [
+          SizedBox(height: 50, width: 30),
+          RichText(text: TextSpan(text: "Description:",style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black))),
           Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+              color:Color.fromARGB(246, 208, 224, 255),
+              border: Border.all(width: 1)
+              
+            ),
+            padding: EdgeInsets.all(20),
+            margin: EdgeInsetsGeometry.all(10),
             alignment: Alignment.center,
-            height: 40,
-            child: Text(description),
-            color: Color.fromARGB(246, 208, 224, 255),),
+            child: RichText(text: TextSpan(text: description, style: TextStyle(color: Colors.black)),textAlign: TextAlign.center,),
+            ),
           SizedBox(width: 30, height: 40),
-          Text("Due Date:"),
+          RichText(text: TextSpan(text:"Due Date:",style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black)),),
           Text(date),
           SizedBox(width: 30, height: 40),
           Slider(
@@ -45,14 +54,20 @@ class StudygoalsState extends State<StudyGoalsSelection>
             max: 100.0,
             onChanged: ((value) {
               setState((){
-              percentage = value.toDouble().toString();
+              percentage = value.toDouble().toStringAsFixed(0);
               localStorage.setItem("Study goals ${index} percentage", percentage);
             },
             );
   }
   )
           ),
-          Text(percentage)
+          Row(
+            children: [
+              RichText(text: TextSpan(text:"Percentage done: ",style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black ))),
+              Text(percentage)
+            ],
+            mainAxisAlignment: MainAxisAlignment.center,
+          )
         ],
 
       )
