@@ -41,6 +41,7 @@ class UserProvider extends ChangeNotifier {
       try {
         await ensureUserProfileExists(authUser);
       } catch (e) {
+        _isLoading = false;
         throw ('Profile creation failure: $e');
       }
       _profileSub = streamUser(authUser.uid).listen((profile) {
