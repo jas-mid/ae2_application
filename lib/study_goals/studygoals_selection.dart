@@ -66,6 +66,7 @@ class StudygoalsState extends State<StudyGoalsSelection>
           //creates a decent space between the slider of percentage done and the study goal completion date
           Slider(
             //creates a slider
+            label: "Percentage done",
             value: double.parse(percentage),//displays the percentage that is associated with that study goal
             min: 0.0,
             //creates the min value for the slider

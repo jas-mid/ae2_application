@@ -83,7 +83,7 @@ class StudyGoalsOverviewState extends State<StudyGoalsOverview>{
                 //removes all the infromation about that study goal from the local storage so that it is removed from the overview
                 setState((){});
               }, 
-              icon: Icon(Icons.delete),
+              icon: Icon(Icons.delete,semanticLabel: "delete study goal",),
               //creates the icon for the icon button
               )
                 ]
