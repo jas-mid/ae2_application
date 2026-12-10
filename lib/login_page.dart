@@ -27,11 +27,11 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       //Making the app bar title change with option selected.
-      appBar: AppBar(title: Text(_loginOption ? 'Login' : 'Sign Up')),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            const Image(image: AssetImage('assets/Studdy.png'),),
             SizedBox(
               width: 350,
               child: SegmentedButton<bool>(
