@@ -26,8 +26,12 @@ class StudygoalsOverview extends StatelessWidget{
         ),
       body: Column(
         children: [Expanded(
-        child: ListView.separated(
-          padding: const EdgeInsets.all(2),
+        child: ScrollConfiguration(
+        behavior: ScrollConfiguration.of(context).copyWith(overscroll: false),
+        child: CustomScrollView(
+          physics: ScrollPhysics(),
+          slivers: <Widget>[
+            SliverList.separated(
           itemCount: (localStorage.length/4).toInt(),
           itemBuilder: (context, index) {
             String? studygoaltitle = localStorage.getItem("Study goals ${index} title");
@@ -51,25 +55,24 @@ class StudygoalsOverview extends StatelessWidget{
                 child: ColoredBox(color: Color.from(alpha: 10, red: 10, green: 10, blue: 10)),
               );
             },
-          
+            )
+          ]
+        ),
         )
         ),
         ElevatedButton(
           onPressed: (){
             Navigator.push(context,  MaterialPageRoute(builder: (context) => StudygoalsCreation()));
           },
-          child: Text("Create a Study goal"),
           style: ElevatedButton.styleFrom( backgroundColor: Color.fromARGB(246, 208, 224, 255),),
+          child: Text("Create a Study goal"),
           ),
           
           SizedBox(width:20 ,height:30 ,),
-
         ]
-            
-          
       ),
+    );
       
-      );
 
   }
 }
