@@ -34,6 +34,10 @@ git clone https://github.com/jas-mid/ae2_application
 
 - Littauer, R. (2025). Standard readme (Version 1.2.2) [Software]. [https://doi.org/10.5281/zenodo.11164868](https://doi.org/10.5281/zenodo.11164868)
 
+- Infinite_calendar_view: Flutter package. Dart packages. (2026b, November 25). https://pub.dev/packages/infinite_calendar_view 
+
+- Localstorage: Flutter package. Dart packages. (2025, March 18). https://pub.dev/packages/localstorage 
+
 ### Other Sources
 
 - Google Firebase. (n.d.-a). *Cloud Firestore data model*. Firebase documentation. Retrieved December 10, 2026, from [https://firebase.google.com/docs/firestore/data-model](https://firebase.google.com/docs/firestore/data-model)
