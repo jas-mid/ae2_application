@@ -23,7 +23,10 @@ void main() {
         id: 'goal-1',
       );
       final json = goal.toJson();
-      expect(json.keys, containsAll(['Title', 'Date', 'Description', 'Percentage', 'id']));
+      expect(
+        json.keys,
+        containsAll(['Title', 'Date', 'Description', 'Percentage', 'id']),
+      );
       final back = Studygoals.fromJson(json);
       expect(back.title, 'Learn German');
       expect(back.date, '11.03.2027');

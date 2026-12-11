@@ -26,13 +26,16 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppBar(title: Text(_loginOption ? 'Login' : 'Sign Up'),),
+      appBar: AppBar(title: Text(_loginOption ? 'Login' : 'Sign Up')),
       //Making the app bar title change with the option selected.
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Image(image: AssetImage('assets/Studdy.png'),excludeFromSemantics: true),
+            const Image(
+              image: AssetImage('assets/Studdy.png'),
+              excludeFromSemantics: true,
+            ),
             //Adds the logo image to the login page.
             SizedBox(
               //Creates a button so the user can toggle between signing up and logging in.
@@ -80,7 +83,7 @@ class _LoginPageState extends State<LoginPage> {
                 //Checkbox to show the password input text.
                 Checkbox(
                   value: _showPassword,
-                  semanticLabel:"Show Password, not checked" ,
+                  semanticLabel: "Show Password, not checked",
                   onChanged: (newValue) {
                     setState(() => _showPassword = newValue ?? false);
                   },
@@ -110,7 +113,7 @@ class _LoginPageState extends State<LoginPage> {
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context)
                       .showSnackBar(SnackBar(content: Text(e.toString())));
-                      //Shows an error if the user can't log in or sign up.
+                  //Shows an error if the user can't log in or sign up.
                 }
               },
               child: const Text('Submit'),

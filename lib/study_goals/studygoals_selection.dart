@@ -5,7 +5,7 @@ import 'package:localstorage/localstorage.dart';
 class StudygoalsSelection extends StatefulWidget{
 StudygoalsSelection({super.key, required this.description, required this.percentage, required this.index, required this.date, required this.studytitle});
   final String description;
-  String percentage;
+  final String percentage;
   final String date;
   final int index;
   final String studytitle;

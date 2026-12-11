@@ -1,7 +1,6 @@
 import 'package:ae2_application/calendar_page.dart';
 import 'package:ae2_application/data_handling/messaging_data.dart';
 import 'package:ae2_application/deadline_management_page.dart';
-import 'package:ae2_application/providers/studygoalsProvider.dart';
 import 'package:ae2_application/providers/user_provider.dart';
 import 'package:ae2_application/study_chats/studychat_selection.dart';
 import 'package:ae2_application/study_goals/studygoals_overview.dart';
