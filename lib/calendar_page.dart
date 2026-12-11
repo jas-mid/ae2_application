@@ -68,17 +68,20 @@ class _CalendarPageState extends State<CalendarPage> {
       }
       calendarData.addEvents([
         for (var i = 0; i < localStorage.length / 4; i++)
-          //Populates the calendar with all of the user's study goals.
-          Event(
-            isFullDay: true,
-            startTime: DateTime.parse(
-              localStorage.getItem('Study goals $i date')!,
+          //Populates the calendar with all of the user's study goals,
+          //skipping any with a missing or invalid date.
+          if (DateTime.tryParse(
+                localStorage.getItem('Study goals $i date') ?? '',
+              )
+              case final date?)
+            Event(
+              isFullDay: true,
+              startTime: date,
+              title: localStorage.getItem("Study goals $i title"),
+              description: localStorage.getItem("Study goals $i description"),
+              data: 'StudyGoal',
+              //Tags the event as a study goal so it can be told apart from deadlines.
             ),
-            title: localStorage.getItem("Study goals $i title"),
-            description: localStorage.getItem("Study goals $i description"),
-            data: 'StudyGoal',
-            //Tags the event as a study goal so it can be told apart from deadlines.
-          ),
       ]);
     });
   }
