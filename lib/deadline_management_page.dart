@@ -12,6 +12,7 @@ class DeadlineManagementPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = context.read<UserProvider>().user!;
+    //creates provider
     return Scaffold(
       appBar: AppBar(title: Text("Deadlines")),
       //Loading the courses first, then the deadlines to put under each one.
@@ -37,12 +38,13 @@ class DeadlineManagementPage extends StatelessWidget {
                     child: ListView(
                       children: [
                         for (final course in courses) ...[
-                          //Course heading.
+                          //displays the course heading
                           ListTile(
                             title: Text(
                               course.courseName,
                               style: const TextStyle(
                                 fontWeight: FontWeight.bold,
+                                //makes the course heading be bold
                               ),
                             ),
                           ),

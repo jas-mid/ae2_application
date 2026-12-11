@@ -2,7 +2,6 @@ import 'package:ae2_application/study_goals/studygoals_creation.dart';
 import 'package:ae2_application/study_goals/studygoals_selection.dart';
 import 'package:flutter/material.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:provider/provider.dart';
 
 class StudyGoalsOverview extends StatefulWidget{
   const StudyGoalsOverview ({super.key});   

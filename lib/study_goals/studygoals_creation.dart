@@ -1,8 +1,6 @@
-import 'package:ae2_application/study_goals/studygoals_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:ae2_application/calendar_page.dart';
-import 'package:infinite_calendar_view/infinite_calendar_view.dart';
 
 
 
