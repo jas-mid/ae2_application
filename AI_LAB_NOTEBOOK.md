@@ -28,8 +28,31 @@
 
 | Field | Description |
 | --- | --- |
-| Task | 2.1 coding - Code line completion |
+| Task | 2.1 coding - Populating Firebase and chats with sample data |
 | AI Tool Used | Claude Code (Claude.ai), |
-| Prompt | |
-| Examples of Usage/raw output | |
-| Evaluation | |
+| Prompt | "Can you populate my firebase databases with sample data to demonstrate the functionality of the application create basic data in relevant fields." |
+| Raw Output | Claude populated the application with sample data thoroughly, including chats. |
+| Evaluation | Data is all relevant and helpful for understanding how the application works with data accounted for. |
+
+| Field | Description |
+| --- | --- |
+| Task | 2.1 coding - WCAG 2.2 Level A compliance |
+| AI Tool Used | Claude Code (Claude.ai), |
+| Prompt | "can you go through the entire application and tell me if it is WCAG 2.2 level A compliant on android in simple terms." |
+| Sample Raw Output | "The delete bin button has no label. TalkBack just says "Button". The Show Password checkbox has no name. The checkbox and its text are separate, so TalkBack reads "Checkbox, not checked" without saying what it's for. The percentage slider has no name. TalkBack reads the value but not what it measures. The logo image has no label and isn't marked as decorative. Chat messages don't say who sent them. You can only tell by bubble colour and position. The login screen has no title. The calendar can only change month by swiping. There are no previous and next buttons." |
+| Evaluation | Through repeated iterations and repeated checks, Claude helped bring the application near perfectly in line with WCAG 2.2 with some remaining issues. The remaining issues were from the user, not Claude. |
+
+| Field | Description |
+| --- | --- |
+| Task | 2.1 coding - Minor fixes |
+| AI Tool Used | Claude Code (Claude.ai), |
+| Example Prompt | "Throughout the code, the usage of ID varies in format, sometimes being referred to as Id or ID. Can you thoroughly search throughout and make this a uniform format. Ensure that changes aren't contradictory to firebase." |
+| Examples of Usage/Raw Output | Code alterations codebase-wide of small elemental changes. Examples of use were ID notation, and comment formatting. |
+| Evaluation | Changes were made with accuracy due to the minimal application scope reducing the risk of false outputs and damage to wider code integrity. |
+
+| Field | Description |
+| --- | --- |
+| Task | 2.1 coding - Code test generation |
+| Prompt | --- |
+| Output | --- |
+| Evaluation | --- |

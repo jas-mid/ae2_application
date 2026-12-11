@@ -54,7 +54,7 @@ class StudyChatsState extends State<StudyChats> {
         });
   }
 
-  //Closing stream and controller once not in use.
+  //Closing the stream and controller once they are no longer in use.
   @override
   void dispose() {
     _messageSub?.cancel();
@@ -66,9 +66,9 @@ class StudyChatsState extends State<StudyChats> {
   Widget build(BuildContext context) {
     //Checking user privileges.
     final isAppAdmin = context.watch<UserProvider>().isAdmin;
-    final canManage = isAppAdmin || widget.chat.isAdmin(currentUserId);
+    final canManage = isAppAdmin || widget.chat.isAdmin(currentUserID);
     return Scaffold(
-      //Making the chat name appear in app bar.
+      //Making the chat name appear in the app bar.
       appBar: AppBar(
         title: Text(widget.chat.chatName),
         actions: [
@@ -95,7 +95,7 @@ class StudyChatsState extends State<StudyChats> {
           typography: ChatTypography.standard(),
           shape: BorderRadiusGeometry.circular(10),
         ),
-        currentUserId: currentUserId,
+        currentUserId: currentUserID,
         //Linking users to their chats.
         resolveUser: (UserID id) async {
           final doc = await db.collection('users').doc(id).get();

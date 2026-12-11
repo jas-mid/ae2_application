@@ -1,4 +1,4 @@
-//Handling push notifications with firebase cloud messaging
+//Handling push notifications with Firebase Cloud Messaging.
 
 import 'dart:async';
 
@@ -9,7 +9,7 @@ import 'package:ae2_application/data_handling/firebase_handling.dart';
 StreamSubscription<String>? _registeredSub;
 String? _deviceID;
 
-//Getting permission from the user to save device ID for notifications.
+//Getting permission from the user to save the device ID for notifications.
 Future<void> setUpMessaging() async {
   final messaging = FirebaseMessaging.instance;
   await messaging.requestPermission(provisional: true);
@@ -18,7 +18,7 @@ Future<void> setUpMessaging() async {
   _registeredSub = messaging.onRegistered.listen((deviceID) {
     //Saving the device ID to the database.
     _deviceID = deviceID;
-    db.collection('users').doc(currentUserId).update({
+    db.collection('users').doc(currentUserID).update({
       'deviceIDs': FieldValue.arrayUnion([deviceID]),
     });
   });
@@ -29,7 +29,7 @@ Future<void> setUpMessaging() async {
 Future<void> removeDeviceFromUser() async {
   //Handling calls on a profile without an assigned device.
   if (_deviceID == null) return;
-  await db.collection('users').doc(currentUserId).update({
+  await db.collection('users').doc(currentUserID).update({
     'deviceIDs': FieldValue.arrayRemove([_deviceID]),
   });
 }

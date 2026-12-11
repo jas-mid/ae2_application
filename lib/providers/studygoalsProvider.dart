@@ -2,17 +2,17 @@ import 'package:ae2_application/models/studygoals.dart';
 import 'package:ae2_application/utils/studygoals_parse.dart';
 import 'package:flutter/material.dart';
 
-class StudyGoalsProvider extends ChangeNotifier{
+class StudygoalsProvider extends ChangeNotifier{
 
-  List<StudyGoals> _StudygoalsList=[];
+  List<Studygoals> _StudygoalsList=[];
 
-  List<StudyGoals> get StdygoalsList => _StudygoalsList;
+  List<Studygoals> get StudygoalsList => _StudygoalsList;
 
-  Future<void> loadStudyGoals (BuildContext context) async{
+  Future<void> loadStudygoals (BuildContext context) async{
     try{
       final jsonstring = await DefaultAssetBundle.of(context).loadString('assets/studyoverview.json');
 
-      final studygoals = StudyGoalsParse.parse(jsonstring);
+      final studygoals = StudygoalsParse.parse(jsonstring);
 
       _StudygoalsList = studygoals;
       notifyListeners();

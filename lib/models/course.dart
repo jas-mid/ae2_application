@@ -6,7 +6,7 @@ class Course {
 
   const Course({required this.courseID, required this.courseName});
 
-  //Converting course data from firestore into app course data.
+  //Converting course data from Firestore into app course data.
   factory Course.fromFirestore(String courseID, Map<String, dynamic> data) {
     return Course(
       courseID: courseID,

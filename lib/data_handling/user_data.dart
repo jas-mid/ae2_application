@@ -1,4 +1,4 @@
-//Data handling for the user profiles from firestore.
+//Data handling for user profiles in Firestore.
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -34,4 +34,4 @@ Stream<AppUser?> streamUser(String userID) {
 
 //Saving the courses that a user is enrolled in.
 Future<void> setCourses(List<String> courseIDs) =>
-    userDoc(currentUserId).update({'courseIDs': courseIDs});
+    userDoc(currentUserID).update({'courseIDs': courseIDs});

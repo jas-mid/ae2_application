@@ -1,4 +1,4 @@
-//Handling course data in regards to firestore.
+//Handling course data with regard to Firestore.
 import 'package:ae2_application/models/course.dart';
 import 'package:ae2_application/data_handling/firebase_handling.dart';
 

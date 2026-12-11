@@ -1,24 +1,24 @@
 //Model for study goals data.
 
-class StudyGoals {
-  //creates class studygoal
+class Studygoals {
+  //Creates the Studygoals class.
   final String title;
   final String date;
   final String description;
   final String percentage;
   final String? id;
 
-  StudyGoals({
+  Studygoals({
     required this.title,
     required this.date,
     required this.description,
     required this.percentage,
     this.id,
-    //creates required items for study goals
+    //Creates required items for study goals.
   });
   //Factory for converting study goals data from JSON into app study goals data.
-  factory StudyGoals.fromJson(Map<String, dynamic> json) {
-    return StudyGoals(
+  factory Studygoals.fromJson(Map<String, dynamic> json) {
+    return Studygoals(
       title: json['Title'] as String,
       date: json['Date'] as String,
       description: json['Description'] as String,

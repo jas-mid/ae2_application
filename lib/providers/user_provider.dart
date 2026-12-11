@@ -16,7 +16,7 @@ class UserProvider extends ChangeNotifier {
   AppUser? get user => _user;
   bool get isLoading => _isLoading;
   bool get isLoggedIn => _user != null;
-  //Setting admin as the default to handle edge cases
+  //Setting admin as the default to handle edge cases.
   bool get isAdmin => _user?.isAdmin ?? false;
   List<String> get courseIDs => _user?.courseIDs ?? const [];
 

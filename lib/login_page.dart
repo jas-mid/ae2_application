@@ -25,7 +25,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      //Making the app bar title change with option selected.
+      //Making the app bar title change with the option selected.
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -55,7 +55,7 @@ class _LoginPageState extends State<LoginPage> {
             //Text field for the password input.
             TextField(
               controller: _passwordController,
-              //Hiding the input text unless the show box is checked.
+              //Hiding the input text unless the Show Password box is checked.
               obscureText: !_showPassword,
               decoration: const InputDecoration(
                 labelText: 'Password',

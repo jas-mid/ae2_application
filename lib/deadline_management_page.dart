@@ -21,7 +21,7 @@ class DeadlineManagementPage extends StatelessWidget {
           return StreamBuilder<List<Deadline>>(
             stream: streamDeadlines(user),
             builder: (context, deadlineSnapshot) {
-              //Error handling and load states.
+              //Error handling and loading states.
               if (courseSnapshot.hasError || deadlineSnapshot.hasError) {
                 return const Center(child: Text("Failed to load deadlines."));
               }
@@ -87,7 +87,7 @@ class DeadlineManagementPage extends StatelessWidget {
   }
 }
 
-//Menu for creating new deadlines
+//Menu for creating new deadlines.
 void showCreateDeadline(BuildContext context, List<Course> courses) {
   final titleController = TextEditingController();
   DateTime? dueDate;
@@ -101,14 +101,14 @@ void showCreateDeadline(BuildContext context, List<Course> courses) {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            //Input for deadline title.
+            //Input for the deadline title.
             TextField(
               controller: titleController,
               decoration: const InputDecoration(labelText: "Title"),
               //Rebuilding so the Save button updates as you type.
               onChanged: (_) => setState(() {}),
             ),
-            //Displays all courses to select which to put the deadline for.
+            //Displays all courses so the user can select which one the deadline is for.
             DropdownButton<String>(
               hint: const Text("Course"),
               value: courseID,
@@ -122,7 +122,7 @@ void showCreateDeadline(BuildContext context, List<Course> courses) {
               ],
               onChanged: (value) => setState(() => courseID = value),
             ),
-            //Input for the due date. Latest 2030.
+            //Input for the due date (latest 2030).
             TextButton(
               child: Text(
                 dueDate == null
@@ -146,7 +146,7 @@ void showCreateDeadline(BuildContext context, List<Course> courses) {
             onPressed: () => Navigator.pop(context),
             child: const Text("Cancel"),
           ),
-          //Save button that only works with all fields filled.
+          //Save button that only works when all fields are filled.
           ElevatedButton(
             onPressed:
                 titleController.text.trim().isEmpty ||

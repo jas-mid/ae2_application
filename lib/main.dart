@@ -14,7 +14,7 @@ import 'package:ae2_application/login_page.dart';
 import 'package:ae2_application/data_handling/authentication.dart';
 
 void main() async {
-  //Initialising firebase before the app starts. async to ensure the app waits for firebase.
+  //Initialising Firebase before the app starts. Async ensures the app waits for Firebase.
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   //Setting up local storage.
@@ -84,7 +84,7 @@ class _HomeState extends State<Home> {
             icon: Icon(Icons.logout),
             tooltip: 'Log Out',
             onPressed: () async {
-              //Remove the device from notifications.
+              //Removing the device from notifications.
               try {
                 await removeDeviceFromUser();
               } catch (e) {
@@ -134,7 +134,7 @@ class _HomeState extends State<Home> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => StudyGoalsOverview(),
+                      builder: (context) => StudygoalsOverview(),
                     ),
                   );
                 },
@@ -145,7 +145,7 @@ class _HomeState extends State<Home> {
                 child: Text("Study Goals"),
               ),
             ]
-            //Admin-only deadline management page
+            //Admin-only deadline management page.
             else if (userProvider.isAdmin) ...[
               SizedBox(width: 20, height: 20),
               ElevatedButton(

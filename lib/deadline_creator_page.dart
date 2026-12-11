@@ -13,7 +13,7 @@ const DeadlineCreatorPage({super.key});
           TextField(
             keyboardType: TextInputType.text,
           ),
-          Text("What date is it due(Year-Month-Day)"),
+          Text("What date is it due? (Year-Month-Day)"),
           TextField(
             keyboardType: TextInputType.datetime,
           )

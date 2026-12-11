@@ -1,4 +1,4 @@
-//The main processes commmunicating with firebase are handled here.
+//The main processes communicating with Firebase are handled here.
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -6,7 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 final db = FirebaseFirestore.instance;
 
 //Function to get the current user's ID.
-String get currentUserId {
+String get currentUserID {
   final user = FirebaseAuth.instance.currentUser;
   if (user == null) {
     //Throw an exception if there is no user logged in.
