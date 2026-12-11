@@ -15,10 +15,10 @@ class StudyChat {
     required this.memberIDs,
   });
 
-  //Check to see if a user is an admin of the chat.
+  //Checks to see if a user is an admin of the chat.
   bool isAdmin(String userID) => adminIDs.contains(userID);
 
-  //Converting firestore data to populate the app
+  //Converting Firestore data to populate the app.
   factory StudyChat.fromFirestore(String chatID, Map<String, dynamic> data) {
     return StudyChat(
       chatID: chatID,

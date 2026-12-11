@@ -6,7 +6,7 @@ class LoginPage extends StatefulWidget {
 
   @override
   State<LoginPage> createState() => _LoginPageState();
-  //creates state for the log in
+  //Creates the state for the login page.
 }
 
 class _LoginPageState extends State<LoginPage> {
@@ -26,26 +26,29 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppBar(title: Text(_loginOption ? 'Login' : 'Sign Up'),),
-      //Making the app bar title change with option selected.
+      appBar: AppBar(title: Text(_loginOption ? 'Login' : 'Sign Up')),
+      //Making the app bar title change with the option selected.
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Image(image: AssetImage('assets/Studdy.png'),excludeFromSemantics: true),
-            //adds an image of the logo to the log in page
+            const Image(
+              image: AssetImage('assets/Studdy.png'),
+              excludeFromSemantics: true,
+            ),
+            //Adds the logo image to the login page.
             SizedBox(
-              //creates a button for the user to be bale to toggle between siging up and logging in
+              //Creates a button so the user can toggle between signing up and logging in.
               width: 350,
               child: SegmentedButton<bool>(
                 segments: const [
                   ButtonSegment(value: true, label: Text('Login')),
-                  //creates the segment of the button for logging in
+                  //Creates the button segment for logging in.
                   ButtonSegment(value: false, label: Text('Sign Up')),
-                  //creates the segment of the button for signing up
+                  //Creates the button segment for signing up.
                 ],
                 selected: {_loginOption},
-                //shows whichever one is selected of the two buttons
+                //Shows which of the two buttons is selected.
                 onSelectionChanged: (newSelection) {
                   setState(() => _loginOption = newSelection.first);
                 },
@@ -53,24 +56,24 @@ class _LoginPageState extends State<LoginPage> {
             ),
             //Text field for the email input.
             TextField(
-              //creates a text field where the user can input their email
+              //Creates a text field where the user can input their email.
               controller: _emailController,
               decoration: const InputDecoration(
                 labelText: 'Email',
                 border: OutlineInputBorder(),
-                //outlines the border of it to make it look nicer
+                //Outlines the input box to make it look nicer.
               ),
             ),
             //Text field for the password input.
             TextField(
-              //creates a text field where the user cna input their password
+              //Creates a text field where the user can input their password.
               controller: _passwordController,
-              //Hiding the input text unless the show box is checked.
+              //Hiding the input text unless the Show Password box is checked.
               obscureText: !_showPassword,
               decoration: const InputDecoration(
                 labelText: 'Password',
                 border: OutlineInputBorder(),
-                //outlines the input box to make it look nicer
+                //Outlines the input box to make it look nicer.
               ),
             ),
             //Creating a row to center the checkbox and text.
@@ -80,7 +83,7 @@ class _LoginPageState extends State<LoginPage> {
                 //Checkbox to show the password input text.
                 Checkbox(
                   value: _showPassword,
-                  semanticLabel:"Show Password, not checked" ,
+                  semanticLabel: "Show Password, not checked",
                   onChanged: (newValue) {
                     setState(() => _showPassword = newValue ?? false);
                   },
@@ -90,10 +93,10 @@ class _LoginPageState extends State<LoginPage> {
               ],
             ),
             ElevatedButton(
-              //creates a submit button where the user goes through firebase authentication
+              //Creates a submit button that sends the user through Firebase Authentication.
               onPressed: () async {
                 try {
-                  //tries to see if a user can log in with their email and password
+                  //Tries to log the user in with their email and password.
                   if (_loginOption) {
                     await signIn(
                       _emailController.text,
@@ -101,7 +104,7 @@ class _LoginPageState extends State<LoginPage> {
                     );
                   } else {
                     await signUp(
-                      //tries to see if a user can sign up
+                      //Tries to sign the user up.
                       _emailController.text,
                       _passwordController.text,
                     );
@@ -110,11 +113,11 @@ class _LoginPageState extends State<LoginPage> {
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context)
                       .showSnackBar(SnackBar(content: Text(e.toString())));
-                      //throws an error if a user cant sign up
+                  //Shows an error if the user can't log in or sign up.
                 }
               },
               child: const Text('Submit'),
-              //displays the submit on the button
+              //Displays "Submit" on the button.
             ),
           ],
         ),

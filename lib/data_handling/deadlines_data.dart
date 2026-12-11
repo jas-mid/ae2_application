@@ -1,4 +1,4 @@
-//Handling deadline data and firebase integration.
+//Handling deadline data and Firebase integration.
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ae2_application/data_handling/firebase_handling.dart';
@@ -12,17 +12,17 @@ CollectionReference<Map<String, dynamic>> get _deadlinesRef =>
 Future<void> createDeadline(Deadline deadline) async {
   await _deadlinesRef.add({
     ...deadline.toMap(),
-    'createdBy': currentUserId,
+    'createdBy': currentUserID,
     'createdAt': FieldValue.serverTimestamp(),
   });
 }
 
-//Streaming deadlines for users to see
+//Streaming deadlines for users to see.
 Stream<List<Deadline>> streamDeadlines(AppUser user) {
   Query<Map<String, dynamic>> query = _deadlinesRef;
   //Checking to see if the user is a student or admin to determine what deadlines they can see.
   if (!user.isAdmin) {
-    //Making sure list isn't empty
+    //Making sure the list isn't empty.
     if (user.courseIDs.isEmpty) return Stream.value([]);
     query = query.where('courseIDs', arrayContainsAny: user.courseIDs);
   }

@@ -26,7 +26,7 @@ class StudychatSelection extends StatelessWidget {
           }
           final chats = snapshot.data!;
           if (chats.isEmpty) {
-            //Message for if there are no chats.
+            //Message shown if there are no chats.
             return const Center(child: Text('No chats here yet.'));
           }
           //Visuals for the chat choices.
@@ -49,7 +49,7 @@ class StudychatSelection extends StatelessWidget {
                       ),
                     );
                   },
-                  //Chat selection buttons visuals.
+                  //Chat selection button visuals.
                   label: Text(chat.chatName),
                   icon: Icon(Icons.chat_bubble),
                   style: TextButton.styleFrom(),

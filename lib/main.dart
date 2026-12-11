@@ -13,7 +13,7 @@ import 'package:ae2_application/login_page.dart';
 import 'package:ae2_application/data_handling/authentication.dart';
 
 void main() async {
-  //Initialising firebase before the app starts. async to ensure the app waits for firebase.
+  //Initialising Firebase before the app starts. Async ensures the app waits for Firebase.
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   //Setting up local storage
@@ -81,20 +81,26 @@ class _HomeState extends State<Home> {
         actions: [
           ClipRRect(
             borderRadius: BorderRadiusGeometry.circular(20),
+<<<<<<< HEAD
             //makes the image circular on the home screen
             child:Image(
               image: AssetImage('assets/Studdy.png'),
               //displays the picture of the logo
               alignment: AlignmentGeometry.topLeft, 
+=======
+            child: Image(
+              image: AssetImage('assets/Studdy.png'),
+              alignment: AlignmentGeometry.topLeft,
+>>>>>>> ee6bee1da6f375025112f308ca4e023f1bd7ac56
               semanticLabel: "Studdy Buddy",
-              ),
+            ),
           ),
           IconButton(
             //creates the button for logging out
             icon: Icon(Icons.logout),
             tooltip: 'Log Out',
             onPressed: () async {
-              //Remove the device from notifications.
+              //Removing the device from notifications.
               try {
                 await removeDeviceFromUser();
               } catch (e) {
@@ -156,8 +162,12 @@ class _HomeState extends State<Home> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
+<<<<<<< HEAD
                       builder: (context) => StudyGoalsOverview(),
                       //pushes the user to studygoalsoverview if they press on the study goals button
+=======
+                      builder: (context) => StudygoalsOverview(),
+>>>>>>> ee6bee1da6f375025112f308ca4e023f1bd7ac56
                     ),
                   );
                 },
@@ -170,7 +180,7 @@ class _HomeState extends State<Home> {
                 //displays teh text of the button
               ),
             ]
-            //Admin-only deadline management page
+            //Admin-only deadline management page.
             else if (userProvider.isAdmin) ...[
               //displays the manage deadline button if user is an admin
               SizedBox(width: 20, height: 20),

@@ -6,20 +6,20 @@ enum UserRole { student, admin }
 //Converting stored text into the role value.
 UserRole roleFromString(String? roleString) => UserRole.values.firstWhere(
   (r) => r.name == roleString,
-  //If not known, default to student role.
+  //If not known, default to the student role.
   orElse: () => UserRole.student,
 );
 
 //Making a class to hold the user data.
 class AppUser {
-  final String userid;
+  final String userID;
   final String email;
   final UserRole role;
   //List of the courses the user is enrolled in.
   final List<String> courseIDs;
 
   AppUser({
-    required this.userid,
+    required this.userID,
     required this.email,
     required this.role,
     required this.courseIDs,
@@ -27,10 +27,10 @@ class AppUser {
 
   bool get isAdmin => role == UserRole.admin;
 
-  //Converting user data from firestore into app user data.
-  factory AppUser.fromFirestore(String userid, Map<String, dynamic> data) {
+  //Converting user data from Firestore into app user data.
+  factory AppUser.fromFirestore(String userID, Map<String, dynamic> data) {
     return AppUser(
-      userid: userid,
+      userID: userID,
       email: data['email'] as String? ?? '',
       role: roleFromString(data['role']),
       courseIDs: List<String>.from(data['courseIDs'] ?? const []),
