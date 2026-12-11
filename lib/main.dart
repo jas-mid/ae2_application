@@ -75,14 +75,11 @@ class _HomeState extends State<Home> {
         actions: [
           ClipRRect(
             borderRadius: BorderRadiusGeometry.circular(20),
-<<<<<<< HEAD
-            child:Image(image: AssetImage('assets/Studdy.png'),alignment: AlignmentGeometry.topLeft, semanticLabel: "Studdy Buddy",) ,
-=======
-            child: Image(
+            child:Image(
               image: AssetImage('assets/Studdy.png'),
-              alignment: AlignmentGeometry.topLeft,
-            ),
->>>>>>> c02a1c5f5e9b5c9b90d3a5a40df1d05bf2015ae7
+              alignment: AlignmentGeometry.topLeft, 
+              semanticLabel: "Studdy Buddy",
+              ),
           ),
           IconButton(
             icon: Icon(Icons.logout),
