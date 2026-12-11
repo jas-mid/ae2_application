@@ -81,19 +81,12 @@ class _HomeState extends State<Home> {
         actions: [
           ClipRRect(
             borderRadius: BorderRadiusGeometry.circular(20),
-<<<<<<< HEAD
             //makes the image circular on the home screen
             child:Image(
               image: AssetImage('assets/Studdy.png'),
               //displays the picture of the logo
               alignment: AlignmentGeometry.topLeft, 
-=======
-            child: Image(
-              image: AssetImage('assets/Studdy.png'),
-              alignment: AlignmentGeometry.topLeft,
->>>>>>> ee6bee1da6f375025112f308ca4e023f1bd7ac56
-              semanticLabel: "Studdy Buddy",
-            ),
+          ),
           ),
           IconButton(
             //creates the button for logging out
@@ -162,12 +155,9 @@ class _HomeState extends State<Home> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-<<<<<<< HEAD
+
                       builder: (context) => StudyGoalsOverview(),
                       //pushes the user to studygoalsoverview if they press on the study goals button
-=======
-                      builder: (context) => StudygoalsOverview(),
->>>>>>> ee6bee1da6f375025112f308ca4e023f1bd7ac56
                     ),
                   );
                 },

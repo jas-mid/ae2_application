@@ -3,14 +3,14 @@ import 'package:ae2_application/study_goals/studygoals_selection.dart';
 import 'package:flutter/material.dart';
 import 'package:localstorage/localstorage.dart';
 
-class StudygoalsOverview extends StatefulWidget {
-  const StudygoalsOverview({super.key});
+class StudyGoalsOverview extends StatefulWidget {
+  const StudyGoalsOverview({super.key});
   @override
-  State<StudygoalsOverview> createState() => StudygoalsOverviewState();
+  State<StudyGoalsOverview> createState() => StudygoalsOverviewState();
   //Creates a state for the study goals overview.
 }
 
-class StudygoalsOverviewState extends State<StudygoalsOverview> {
+class StudygoalsOverviewState extends State<StudyGoalsOverview> {
   //Deleting a study goal and moving every later study goal down one place,
   //so the numbering has no gaps and no study goals are hidden or overwritten.
   void _deleteStudyGoal(int index) {
