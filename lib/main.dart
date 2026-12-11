@@ -78,6 +78,7 @@ class _HomeState extends State<Home> {
             child: Image(
               image: AssetImage('assets/Studdy.png'),
               alignment: AlignmentGeometry.topLeft,
+              semanticLabel: "Studdy Buddy",
             ),
           ),
           IconButton(
