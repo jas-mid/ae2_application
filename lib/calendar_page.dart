@@ -62,14 +62,22 @@ class _CalendarPageState extends State<CalendarPage> {
   }
 
   void _showStudyGoals(){
+    //shows all the study goasl for the user
     controller.updateCalendarData((calendarData){
+      for (final dayEvents in calendarData.dayEvents.values) {
+        dayEvents.removeWhere((event) => event.data == 'StudyGoal');
+        //removes deadlines if the studygaols 
+      }
     calendarData.addEvents([
       for(var i=0; i< localStorage.length/4; i++)
+      //populates the calendar with all the studygoals of the users
         Event(
           isFullDay: true,
           startTime: DateTime.parse(localStorage.getItem('Study goals $i date')!),
           title: localStorage.getItem("Study goals $i title"),
           description: localStorage.getItem("Study goals $i description"),
+          data: 'StudyGoal',
+          //assignes the study goals the data of Study goal
           )
     ]);
     }

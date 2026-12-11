@@ -75,7 +75,7 @@ class _HomeState extends State<Home> {
         actions: [
           ClipRRect(
             borderRadius: BorderRadiusGeometry.circular(20),
-            child:Image(image: AssetImage('assets/Studdy.png'),alignment: AlignmentGeometry.topLeft,) ,
+            child:Image(image: AssetImage('assets/Studdy.png'),alignment: AlignmentGeometry.topLeft, semanticLabel: "Studdy Buddy",) ,
           ),
           IconButton(
             icon: Icon(Icons.logout),
