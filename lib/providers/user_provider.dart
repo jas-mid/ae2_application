@@ -41,15 +41,20 @@ class UserProvider extends ChangeNotifier {
       try {
         await ensureUserProfileExists(authUser);
       } catch (e) {
-        _isLoading = false;
-        throw ('Profile creation failure: $e');
+        //Signing out so the app returns to the login page instead of loading forever.
+        debugPrint('Profile creation failure: $e');
+        await FirebaseAuth.instance.signOut();
+        return;
       }
+      //Stopping if the user logged out or changed while the profile was being checked.
+      if (FirebaseAuth.instance.currentUser?.uid != authUser.uid) return;
       _profileSub = streamUser(authUser.uid).listen((profile) {
         _user = profile;
-        _isLoading = profile == null;
+        _isLoading = false;
         notifyListeners();
       });
-      setUpMessaging().catchError((e) => throw ('Messaging failure: $e'));
+      //Notifications are optional, so a failure (e.g. on Windows) is only logged.
+      setUpMessaging().catchError((e) => debugPrint('Messaging failure: $e'));
     });
   }
 

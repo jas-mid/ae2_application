@@ -52,7 +52,81 @@
 
 | Field | Description |
 | --- | --- |
-| Task | 2.1 coding - Code test generation |
-| Prompt | --- |
-| Output | --- |
-| Evaluation | --- |
+| Task | 2.2.1- CodeReview |
+| Prompt | "Can you determine a reasonable sample of ode for review then review it for code quality issues such as architecture, naming, code smells, null safety, platform channel usage." |
+| Output | High: real bugs
+
+Deleting a study goal corrupts the others and can crash the app. Goals are stored under keys like "Study goals $index title", and the number of goals is worked out as localStorage.length / 4 (studygoals_overview.dart:45, studygoals_creation.dart:74). Deleting a goal removes its keys but leaves a gap in the numbering. With goals 0–2, deleting goal 0 causes:
+
+the overview shows a blank card and hides goal 2;
+"Read More" on the blank card crashes on a ! (L101-106);
+the Calendar page crashes on DateTime.parse(...getItem(...)!) (calendar_page.dart:75);
+the next goal created overwrites goal 2.
+Goals are also shared by every account on the device. Fix: store a single JSON list under one key per user, using the Studygoals model and toJson, which exist but aren't used here.
+
+Errors in UserProvider can leave the loading spinner up forever. See user_provider.dart:43-52:
+
+throw inside an async stream listener becomes an unhandled error.
+_isLoading = false is set without calling notifyListeners(), so the spinner never goes away.
+_isLoading = profile == null (L49) means a missing profile document also spins forever.
+setUpMessaging().catchError((e) => throw ...) throws the error again, so it is never handled.
+Logging out while the profile check is still running can also subscribe to the old user's profile. Fix: keep an error field, call notifyListeners(), and ignore results that arrive after the login state has changed.
+
+The messaging listener outlives logout. _registeredSub is never cancelled (messaging_data.dart:18-24). A token refresh after sign-out calls currentUserID, which throws. The .update() call there isn't awaited, so its errors are never handled.
+
+Medium: architecture and null safety
+Streams are created inside build(). This happens in deadline_management_page.dart:19-22 and studychat_selection.dart:16. Every rebuild re-subscribes, which causes flicker and extra Firestore reads. In the deadline page, the inner stream is rebuilt every time the courses stream sends data. Create the streams once in initState.
+
+Screens skip the data layer.
+
+study_groupchats.dart:34-54 reads raw Firestore data inside the widget; there is no Message model.
+L101 reads db.collection('users') directly, although userDoc() already exists for that.
+Study goals use raw string keys in three different widgets.
+Globals make the code hard to test. The global db, a top-level EventsController that is never disposed and stays alive across logouts (calendar_page.dart:11), and FirebaseAuth.instance inside a constructor can't be swapped for test versions. As a result, widget_test.dart is still Flutter's default counter test and cannot pass.
+
+Null safety.
+
+Good: the models read Firestore fields defensively (as String? ?? ''), and the code checks context.mounted after await correctly.
+Risky: UserProvider.user! is used in three screens, but the provider can set the user back to null.
+The chat listener uses hard casts (as String, L45/L49), so one malformed message kills the subscription.
+The chat listener only handles added, so edits, deletions and server timestamps arriving later are ignored.
+Deadline.fromFirestore quietly sets a missing due date to "now" (deadline.dart:28), so a corrupt deadline shows up as due today.
+Platform channels
+The app has no custom MethodChannel or EventChannel, and MainActivity is a plain FlutterActivity. That's appropriate: all native calls go through plugins, so this section is about how the plugins are used.
+firebase_messaging has no Windows implementation. I checked its pubspec: it supports Android, iOS, macOS and web. firebase_options.dart does configure Windows, so logging in on Windows throws a MissingPluginException, which feeds into bug #2. Check the platform before calling it, or catch the exception.
+The result of requestPermission is ignored, so the device token is registered even if the user says no. provisional: true only applies to iOS.
+Startup order in main() is correct: ensureInitialized, then Firebase.initializeApp, then initLocalStorage, then runApp.
+Low: naming and code smells
+Analyzer: flutter analyze reports 15 info-level issues, including:
+studygoalsProvider.dart breaks the file-naming rule;
+_StudygoalsList isn't lowerCamelCase;
+there is logic in createState in StudygoalsSelection, which should read widget.x instead;
+@override is missing on CalendarPage.build;
+print is used.
+Naming:
+Studygoals is plural for a single goal; StudyGoal would be clearer.
+StudyChats is the page for one chat.
+Capitalisation is inconsistent: StudychatSelection vs StudyChat.
+Field names repeat their class (deadlineName).
+JSON keys are capitalised ('Title') while Firestore keys are lowercase.
+The comment at user_provider.dart:19 says admin is the default, but the code defaults to false. The code is right and the comment is a dangerous misread.
+Dead code:
+StudygoalsProvider is never used.
+study_goals_data.dart is empty.
+deadline_creator_page.dart is an unused stub.
+Home has an empty initState.
+The chat "Manage Chat" button has onPressed: () {}, so it shows but does nothing.
+if (!isAdmin) … else if (isAdmin) repeats a condition the else already covers.
+Duplication: the home button style and Color.fromARGB(246, 208, 224, 255) are repeated in 5+ places. Move them into the theme.
+Error handling:
+Errors are thrown as plain strings (throw 'The password…').
+Future.error and throw are mixed in authentication.dart.
+Submit on the login screen has no busy state, so users can submit twice.
+Accessibility: the "Show Password" checkbox label is fixed to "…not checked" (login_page.dart:86), which is wrong once it is ticked. This relates to your earlier WCAG work.
+Comments: many comments restate the code and come after the line they describe. studygoals_selection.dart hasn't been run through dart format.
+Minor:
+The TextEditingController in showCreateDeadline is never disposed.
+Dates are formatted with toString().split(' ')[0].
+The date picker's latest date is hard-coded to 2030.
+Firestore's whereIn and arrayContainsAny accept at most 30 values, so a student in more than 30 courses would get an error. |
+| Evaluation | Review covered main.dart, all data handling files, two provider files, screens with logic, and all models. The output was extremely thorough and correct, pointing out real problems that needed fixing. The real bugs that were pointed out were fixed alongside the input in collaboration with Claude Code (see troubleshooting entry) to successfully fix main errors. Remaining smaller fixes were often grammatical or good code practices with no real impact on the code functionality, but reasonable suggestions nonetheless. |

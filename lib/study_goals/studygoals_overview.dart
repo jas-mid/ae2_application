@@ -11,6 +11,25 @@ class StudygoalsOverview extends StatefulWidget {
 }
 
 class StudygoalsOverviewState extends State<StudygoalsOverview> {
+  //Deleting a study goal and moving every later study goal down one place,
+  //so the numbering has no gaps and no study goals are hidden or overwritten.
+  void _deleteStudyGoal(int index) {
+    const fields = ['title', 'description', 'date', 'percentage'];
+    final count = localStorage.length ~/ 4;
+    for (var i = index; i < count - 1; i++) {
+      for (final field in fields) {
+        localStorage.setItem(
+          "Study goals $i $field",
+          localStorage.getItem("Study goals ${i + 1} $field") ?? '',
+        );
+      }
+    }
+    //Removing the last study goal, which is now a copy of the one before it.
+    for (final field in fields) {
+      localStorage.removeItem("Study goals ${count - 1} $field");
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -115,18 +134,7 @@ class StudygoalsOverviewState extends State<StudygoalsOverview> {
                                     IconButton(
                                       //Creates an icon button that looks like a bin.
                                       onPressed: () {
-                                        localStorage.removeItem(
-                                          "Study goals $index title",
-                                        );
-                                        localStorage.removeItem(
-                                          "Study goals $index description",
-                                        );
-                                        localStorage.removeItem(
-                                          "Study goals $index date",
-                                        );
-                                        localStorage.removeItem(
-                                          "Study goals $index percentage",
-                                        );
+                                        _deleteStudyGoal(index);
                                         //Removes all the information about that study goal from the local storage so that it is removed from the overview.
                                         setState(() {});
                                       },
