@@ -1,5 +1,6 @@
 import 'package:ae2_application/calendar_page.dart';
 import 'package:ae2_application/data_handling/messaging_data.dart';
+import 'package:ae2_application/deadline_management_page.dart';
 import 'package:ae2_application/providers/studygoalsProvider.dart';
 import 'package:ae2_application/providers/user_provider.dart';
 import 'package:ae2_application/study_chats/studychat_selection.dart';
@@ -21,9 +22,7 @@ void main() async {
 
   runApp(
     MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (context) => UserProvider()),
-      ],
+      providers: [ChangeNotifierProvider(create: (context) => UserProvider())],
       child: const MyApp(),
     ),
   );
@@ -71,11 +70,19 @@ class _HomeState extends State<Home> {
     final userProvider = context.watch<UserProvider>();
     return Scaffold(
       appBar: AppBar(
-        title: Text("Study Buddy"),centerTitle: true,
+        title: Text("Study Buddy"),
+        centerTitle: true,
         actions: [
           ClipRRect(
             borderRadius: BorderRadiusGeometry.circular(20),
+<<<<<<< HEAD
             child:Image(image: AssetImage('assets/Studdy.png'),alignment: AlignmentGeometry.topLeft, semanticLabel: "Studdy Buddy",) ,
+=======
+            child: Image(
+              image: AssetImage('assets/Studdy.png'),
+              alignment: AlignmentGeometry.topLeft,
+            ),
+>>>>>>> c02a1c5f5e9b5c9b90d3a5a40df1d05bf2015ae7
           ),
           IconButton(
             icon: Icon(Icons.logout),
@@ -146,7 +153,14 @@ class _HomeState extends State<Home> {
             else if (userProvider.isAdmin) ...[
               SizedBox(width: 20, height: 20),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DeadlineManagementPage(),
+                    ),
+                  );
+                },
                 style: ElevatedButton.styleFrom(
                   fixedSize: Size(300, 80),
                   backgroundColor: Color.fromARGB(246, 208, 224, 255),
