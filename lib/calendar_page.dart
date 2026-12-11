@@ -78,7 +78,9 @@ class _CalendarPageState extends State<CalendarPage> {
               isFullDay: true,
               startTime: date,
               title: localStorage.getItem("Study goals $i title"),
+              //gets the title of the study goal from the local storage
               description: localStorage.getItem("Study goals $i description"),
+              //gets the description of the study goal from the local storage
               data: 'StudyGoal',
               //Tags the event as a study goal so it can be told apart from deadlines.
             ),

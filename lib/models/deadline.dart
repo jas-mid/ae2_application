@@ -12,6 +12,7 @@ class Deadline {
   final List<String> courseIDs;
 
   Deadline({
+    //creates deadline with required fields
     this.deadlineID,
     required this.deadlineName,
     required this.deadlineDescription,

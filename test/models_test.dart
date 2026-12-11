@@ -1,9 +1,13 @@
-// Unit tests for the data models and the Firestore field names they read and write,
-// plus the local storage keys that study goals are saved under.
-
+// =============================================================================
+// AI-GENERATED UNIT TESTS
+// Tool: Claude Code (Claude Opus 5.5)
+// Date: 11/12/2026
+// Unit under test: lib/utils/models.dart (roleFromString, AppUser)
+// Every test follows the Arrange-Act-Assert (AAA) pattern.
+// =============================================================================
 import 'dart:io';
 
-import 'package:ae2_application/study_goals/studyGoals_overview.dart';
+import 'package:ae2_application/study_goals/studygoals_overview.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,7 +18,6 @@ import 'package:ae2_application/models/app_user.dart';
 import 'package:ae2_application/models/course.dart';
 import 'package:ae2_application/models/deadline.dart';
 import 'package:ae2_application/models/study_chat.dart';
-import 'package:ae2_application/study_goals/studygoals_overview.dart';
 
 //Points local storage at a temporary folder so the tests never touch the real app data.
 class _TempPathProvider extends PathProviderPlatform {
@@ -47,7 +50,7 @@ void main() {
         (tester) async {
       _saveStudyGoal(0, 'Learn German', 'Vocab', '2027-03-11', '10');
 
-      await tester.pumpWidget(const MaterialApp(home: StudygoalsOverview()));
+      await tester.pumpWidget(const MaterialApp(home: StudyGoalsOverview()));
       expect(find.text('Learn German', findRichText: true), findsOneWidget);
 
       await tester.tap(find.text('Read More'));
@@ -62,7 +65,7 @@ void main() {
       _saveStudyGoal(0, 'Learn UI', 'Widgets', '2027-01-01', '0');
       _saveStudyGoal(1, 'Learn Firebase', 'Firestore', '2027-02-01', '50');
 
-      await tester.pumpWidget(const MaterialApp(home: StudygoalsOverview()));
+      await tester.pumpWidget(const MaterialApp(home: StudyGoalsOverview()));
 
       expect(find.text('Read More'), findsNWidgets(2));
       final first = tester.getTopLeft(find.text('Learn UI', findRichText: true));

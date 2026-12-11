@@ -12,6 +12,7 @@ UserRole roleFromString(String? roleString) => UserRole.values.firstWhere(
 
 //Making a class to hold the user data.
 class AppUser {
+  //creates class user with specifications
   final String userID;
   final String email;
   final UserRole role;
@@ -19,6 +20,7 @@ class AppUser {
   final List<String> courseIDs;
 
   AppUser({
+    //creates appuser with required fields
     required this.userID,
     required this.email,
     required this.role,
@@ -26,6 +28,7 @@ class AppUser {
   });
 
   bool get isAdmin => role == UserRole.admin;
+  //boolean to see if a user is an admin
 
   //Converting user data from Firestore into app user data.
   factory AppUser.fromFirestore(String userID, Map<String, dynamic> data) {

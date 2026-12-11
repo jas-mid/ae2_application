@@ -33,5 +33,6 @@ Stream<List<Deadline>> streamDeadlines(AppUser user) {
 
     deadlines.sort((a, b) => a.dueDate.compareTo(b.dueDate));
     return deadlines;
+    //returns the deadline
   });
 }

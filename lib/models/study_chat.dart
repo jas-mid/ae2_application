@@ -1,6 +1,7 @@
 //Model for study chats data and course link for Firebase.
 
 class StudyChat {
+  //creates studychat class with required variabled
   final String chatID;
   final String chatName;
   final String courseID;
@@ -8,6 +9,7 @@ class StudyChat {
   final List<String> memberIDs;
 
   const StudyChat({
+    //initalizes study chat
     required this.chatID,
     required this.chatName,
     required this.courseID,

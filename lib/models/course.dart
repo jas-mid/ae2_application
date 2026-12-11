@@ -1,6 +1,7 @@
 //The courses that are used for logic in the app.
 
 class Course {
+  //creates a course
   final String courseID;
   final String courseName;
 
